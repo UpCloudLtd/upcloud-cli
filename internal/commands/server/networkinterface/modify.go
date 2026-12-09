@@ -80,7 +80,7 @@ func (s *modifyCommand) ExecuteSingleArgument(exec commands.Executor, arg string
 			return nil, err
 		}
 	}
-	msg := fmt.Sprintf("Modifying network interface %q of server %q", s.currentIndex, arg)
+	msg := fmt.Sprintf("Modifying network interface %d of server %q", s.currentIndex, arg)
 	exec.PushProgressStarted(msg)
 
 	res, err := exec.Network().ModifyNetworkInterface(exec.Context(), &request.ModifyNetworkInterfaceRequest{

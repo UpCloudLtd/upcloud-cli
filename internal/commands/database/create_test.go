@@ -10,6 +10,7 @@ import (
 	"github.com/UpCloudLtd/upcloud-cli/v3/internal/config"
 	smock "github.com/UpCloudLtd/upcloud-cli/v3/internal/mock"
 	"github.com/UpCloudLtd/upcloud-cli/v3/internal/mockexecute"
+	upcloudv9 "github.com/UpCloudLtd/upcloud-go-api/v9/pkg/upcloud"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -35,6 +36,31 @@ const planCatalog = `{"service_types": [
 ]}`
 
 const createdDatabase = `{"uuid": "` + createdDatabaseUUID + `", "title": "db-test", "type": "pg", "state": "rebuilding", "plan": "rdb.standard.2x-2CPU-8GB-100GB-regular", "plan_components": {"compute": {"name": "rdb.standard.2CPU-8GB"}}}`
+
+func TestApplyPlanComponentsWithoutStorage(t *testing.T) {
+	for _, test := range []struct {
+		name    string
+		storage string
+	}{
+		{name: "null", storage: `,"storage":null`},
+		{name: "omitted"},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			var catalog upcloudv9.DatabasePlansResponse
+			err := json.Unmarshal([]byte(`{"service_types":[{"type":"pg","compute_shapes":[{"compute":"shape","node_counts":[1]`+test.storage+`}]}]}`), &catalog)
+			require.NoError(t, err)
+			params := createParams{dbType: "pg", planCompute: "shape", planNodeCount: 1}
+
+			var request upcloudv9.DatabaseServiceCreateOpenapi
+			err = params.applyPlanComponents(&catalog, func(string) bool { return false }, &request)
+			require.NoError(t, err)
+			assert.Nil(t, request.PlanStorageGib)
+
+			err = params.applyPlanComponents(&catalog, func(flag string) bool { return flag == "plan-storage-gib" }, &request)
+			require.ErrorContains(t, err, "compute shape shape does not support --plan-storage-gib")
+		})
+	}
+}
 
 // serviceTypeResponse uses a list type for version, as the live API does.
 func serviceTypeResponse(dbType string) string {

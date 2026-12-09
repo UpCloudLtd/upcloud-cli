@@ -187,7 +187,7 @@ func ProcessNodeGroupParams(p CreateNodeGroupParams) (request.KubernetesNodeGrou
 		Storage:              p.Storage,
 		KubeletArgs:          kubeletArgs,
 		Taints:               taints,
-		UtilityNetworkAccess: upcloud.BoolPtr(p.UtilityNetworkAccess.Value()),
+		UtilityNetworkAccess: new(p.UtilityNetworkAccess.Value()),
 		AntiAffinity:         p.AntiAffinity.Value(),
 	}
 
