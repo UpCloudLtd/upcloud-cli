@@ -92,8 +92,8 @@ func supportsPlanComponents(dbType string) bool {
 	return dbType == string(upcloudv9.DatabaseServiceTypePg) || dbType == string(upcloudv9.DatabaseServiceTypeMysql)
 }
 
-func (p *createParams) request(properties map[string]propertySchema) (upcloudv9.DatabaseServiceCreateOpenAPI, error) {
-	req := upcloudv9.DatabaseServiceCreateOpenAPI{
+func (p *createParams) request(properties map[string]propertySchema) (upcloudv9.DatabaseServiceCreateOpenapi, error) {
+	req := upcloudv9.DatabaseServiceCreateOpenapi{
 		HostnamePrefix: p.hostnamePrefix,
 		Title:          p.title,
 		Type:           upcloudv9.DatabaseServiceType(p.dbType),
@@ -130,7 +130,7 @@ func (p *createParams) request(properties map[string]propertySchema) (upcloudv9.
 		if err != nil {
 			return req, fmt.Errorf("invalid properties: %w", err)
 		}
-		var v9Props upcloudv9.DatabaseServiceCreateOpenAPI_Properties
+		var v9Props upcloudv9.DatabaseServiceCreateOpenapi_Properties
 		if err := v9Props.UnmarshalJSON(raw); err != nil {
 			return req, fmt.Errorf("invalid properties: %w", err)
 		}
@@ -142,7 +142,7 @@ func (p *createParams) request(properties map[string]propertySchema) (upcloudv9.
 		if err != nil {
 			return req, fmt.Errorf("invalid networks: %w", err)
 		}
-		req.Networks = &networks
+		req.Networks.Set(networks)
 	}
 
 	if p.terminationProtection.IsSet() {
@@ -195,7 +195,7 @@ func (p *createParams) validateLegacyPlan(plans []upcloudv9.DatabaseServicePlanR
 }
 
 // applyPlanComponents validates the plan components against the plan catalog and sets them on the request.
-func (p *createParams) applyPlanComponents(catalog *upcloudv9.DatabasePlansResponse, changed func(string) bool, req *upcloudv9.DatabaseServiceCreateOpenAPI) error {
+func (p *createParams) applyPlanComponents(catalog *upcloudv9.DatabasePlansResponse, changed func(string) bool, req *upcloudv9.DatabaseServiceCreateOpenapi) error {
 	hint := fmt.Sprintf("run \"upctl database plans %s\" to list valid values", p.dbType)
 	for _, serviceType := range catalog.ServiceTypes {
 		if string(serviceType.Type) != p.dbType {
@@ -216,15 +216,19 @@ func (p *createParams) applyPlanComponents(catalog *upcloudv9.DatabasePlansRespo
 			req.PlanCompute = &p.planCompute
 			req.PlanNodeCount = &p.planNodeCount
 
-			if shape.Storage == nil {
+			if !shape.Storage.IsSpecified() || shape.Storage.IsNull() {
 				if changed("plan-storage-gib") {
 					return fmt.Errorf("compute shape %s does not support --plan-storage-gib", shape.Compute)
 				}
 			} else {
-				step := int(shape.Storage.StepGib)
+				storage, err := shape.Storage.Get()
+				if err != nil {
+					return fmt.Errorf("invalid storage for compute shape %s: %w", shape.Compute, err)
+				}
+				step := int(storage.StepGib)
 				valid := false
-				ranges := make([]string, 0, len(shape.Storage.Options))
-				for _, option := range shape.Storage.Options {
+				ranges := make([]string, 0, len(storage.Options))
+				for _, option := range storage.Options {
 					base, maxGiB := int(option.BaseGib), int(option.MaxGib)
 					ranges = append(ranges, fmt.Sprintf("%d-%d", base, maxGiB))
 					if p.planStorageGiB == base || (step > 0 && p.planStorageGiB > base && p.planStorageGiB <= maxGiB && (p.planStorageGiB-base)%step == 0) {
@@ -249,7 +253,7 @@ func (p *createParams) applyPlanComponents(catalog *upcloudv9.DatabasePlansRespo
 				if !slices.Contains(tiers, p.planBackups) {
 					return fmt.Errorf("--plan-backups %q is not available for compute shape %s, valid backup tiers are %s", p.planBackups, shape.Compute, strings.Join(tiers, ", "))
 				}
-				backups := upcloudv9.DatabaseServiceCreateOpenAPIPlanBackups(p.planBackups)
+				backups := upcloudv9.DatabaseServiceCreateOpenapiPlanBackups(p.planBackups)
 				req.PlanBackups = &backups
 			}
 			return nil
