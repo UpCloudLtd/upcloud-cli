@@ -1,5 +1,5 @@
-# gh-aw-metadata: {"schema_version":"v4","frontmatter_hash":"7ab9799defe197b0ebaa93e73621c915e94e56c90ab1b7c38fd262c24e5eebd7","body_hash":"9b84bc4ffc67013dceb44d6b4a92f05420816489954ff944b7a1682ea6ff9207","compiler_version":"v1.2.2","strict":true,"agent_id":"copilot","engine_versions":{"copilot":"1.0.103"}}
-# gh-aw-manifest: {"version":1,"secrets":["GH_AW_CI_TRIGGER_TOKEN","GH_AW_DEFAULT_OTLP_ENDPOINT","GH_AW_DEFAULT_OTLP_HEADERS","GH_AW_GITHUB_MCP_SERVER_TOKEN","GH_AW_GITHUB_TOKEN","GITHUB_TOKEN","MAINTAINER_AGENT_APP_PRIVATE_KEY"],"actions":[{"repo":"actions/checkout","sha":"3d3c42e5aac5ba805825da76410c181273ba90b1","version":"v7.0.1"},{"repo":"actions/create-github-app-token","sha":"64ab729a6294000f5aa4a4bc0b73d1f32bc45510","version":"v3.3.0"},{"repo":"actions/download-artifact","sha":"9000827ccba6bdab643e8b6fd33ac0654aef8333","version":"9000827ccba6bdab643e8b6fd33ac0654aef8333"},{"repo":"actions/github-script","sha":"3a2844b7e9c422d3c10d287c895573f7108da1b3","version":"v9.0.0"},{"repo":"actions/setup-node","sha":"949feb2413d6458794dcd2491c4babbbce0c15c1","version":"v7.1.0"},{"repo":"actions/upload-artifact","sha":"cf430e030ddbb5b0abf93d22962f4752f3646cd9","version":"v7.0.2"},{"repo":"github/gh-aw-actions/setup","sha":"53d0749e19424a918acd82b4d140264ce48f2f14","version":"v1.2.2"}],"containers":[{"image":"ghcr.io/github/gh-aw-firewall/agent:0.29.11","digest":"sha256:8774a73c351395b41d2ad0af4ddb4689007c67de3cd08bd9f43bb8a0e300690e","pinned_image":"ghcr.io/github/gh-aw-firewall/agent:0.29.11@sha256:8774a73c351395b41d2ad0af4ddb4689007c67de3cd08bd9f43bb8a0e300690e"},{"image":"ghcr.io/github/gh-aw-firewall/api-proxy:0.29.11","digest":"sha256:88d2d0e315a504d93fd4fb8847fd0f6b7f4469f41a6fc6047b3dc9654c56ab2c","pinned_image":"ghcr.io/github/gh-aw-firewall/api-proxy:0.29.11@sha256:88d2d0e315a504d93fd4fb8847fd0f6b7f4469f41a6fc6047b3dc9654c56ab2c"},{"image":"ghcr.io/github/gh-aw-firewall/squid:0.29.11","digest":"sha256:861739ecf924dd2db5e5fb652db2ad82aaafd1615623297ddabc8f41a36b2847","pinned_image":"ghcr.io/github/gh-aw-firewall/squid:0.29.11@sha256:861739ecf924dd2db5e5fb652db2ad82aaafd1615623297ddabc8f41a36b2847"},{"image":"ghcr.io/github/gh-aw-mcpg:v0.5.6","digest":"sha256:342cd624e1f179d91be2de7a146fc4f387092e62e6c8a47506d7932e113d2311","pinned_image":"ghcr.io/github/gh-aw-mcpg:v0.5.6@sha256:342cd624e1f179d91be2de7a146fc4f387092e62e6c8a47506d7932e113d2311"},{"image":"ghcr.io/github/gh-aw-node","digest":"sha256:8735428c2d4e602f90781ba0c571c400e8ff93c7ee1508a75d71f87e34e415cc","pinned_image":"ghcr.io/github/gh-aw-node@sha256:8735428c2d4e602f90781ba0c571c400e8ff93c7ee1508a75d71f87e34e415cc"},{"image":"ghcr.io/github/github-mcp-server:v2.1.0","digest":"sha256:f6056fc10bfffcc8c81a6417a2e9ca12808647e8dd6049642a4feaadee0e0f8a","pinned_image":"ghcr.io/github/github-mcp-server:v2.1.0@sha256:f6056fc10bfffcc8c81a6417a2e9ca12808647e8dd6049642a4feaadee0e0f8a"}],"memory_validation_scripts":[{"memory":"repo-memory:default","sha256":"577f2c79a78705e2e4e0a0fb65dc41bb0083393c6349d382c2f36da097f97c69"}],"mcp_servers":[{"name":"github","tools":["get_commit","get_file_contents","get_label","get_latest_release","get_me","get_pull_request","get_pull_request_comments","get_pull_request_diff","get_pull_request_files","get_pull_request_review_comments","get_pull_request_reviews","get_pull_request_status","get_release_by_tag","get_tag","issue_read","list_branches","list_commits","list_issue_types","list_issues","list_label","list_pull_requests","list_releases","list_starred_repositories","list_tags","pull_request_read","search_code","search_issues","search_pull_requests","search_repositories"]},{"name":"safeoutputs","tools":["add_comment","add_labels","close_issue","create_issue","create_pull_request","noop","push_to_pull_request_branch","remove_labels","reply_to_pull_request_review_comment","report_incomplete","report_missing_data","report_missing_tool","update_issue","update_pull_request"]}],"threat_detection":{"mode":"enabled"},"admission":false,"agent_metadata":{}}
+# gh-aw-metadata: {"schema_version":"v4","frontmatter_hash":"9797a81f3d0ba248eae00be178ab180b366f59cf5ee0b5d52a425e34e42d66c0","body_hash":"450b4ea4d086e77bdf8e2eec51583cd6e83879e8601047e6e5b032e58ac9da1b","compiler_version":"v1.2.2","strict":true,"agent_id":"copilot","engine_versions":{"copilot":"1.0.103"}}
+# gh-aw-manifest: {"version":1,"secrets":["GH_AW_CI_TRIGGER_TOKEN","GH_AW_DEFAULT_OTLP_ENDPOINT","GH_AW_DEFAULT_OTLP_HEADERS","GH_AW_GITHUB_MCP_SERVER_TOKEN","GH_AW_GITHUB_TOKEN","GITHUB_TOKEN","MAINTAINER_AGENT_APP_PRIVATE_KEY"],"actions":[{"repo":"actions/checkout","sha":"3d3c42e5aac5ba805825da76410c181273ba90b1","version":"v7.0.1"},{"repo":"actions/create-github-app-token","sha":"64ab729a6294000f5aa4a4bc0b73d1f32bc45510","version":"v3.3.0"},{"repo":"actions/download-artifact","sha":"9000827ccba6bdab643e8b6fd33ac0654aef8333","version":"9000827ccba6bdab643e8b6fd33ac0654aef8333"},{"repo":"actions/github-script","sha":"3a2844b7e9c422d3c10d287c895573f7108da1b3","version":"v9.0.0"},{"repo":"actions/setup-node","sha":"949feb2413d6458794dcd2491c4babbbce0c15c1","version":"v7.1.0"},{"repo":"actions/upload-artifact","sha":"cf430e030ddbb5b0abf93d22962f4752f3646cd9","version":"v7.0.2"},{"repo":"github/gh-aw-actions/setup","sha":"53d0749e19424a918acd82b4d140264ce48f2f14","version":"v1.2.2"}],"containers":[{"image":"ghcr.io/github/gh-aw-firewall/agent:0.29.11","digest":"sha256:8774a73c351395b41d2ad0af4ddb4689007c67de3cd08bd9f43bb8a0e300690e","pinned_image":"ghcr.io/github/gh-aw-firewall/agent:0.29.11@sha256:8774a73c351395b41d2ad0af4ddb4689007c67de3cd08bd9f43bb8a0e300690e"},{"image":"ghcr.io/github/gh-aw-firewall/api-proxy:0.29.11","digest":"sha256:88d2d0e315a504d93fd4fb8847fd0f6b7f4469f41a6fc6047b3dc9654c56ab2c","pinned_image":"ghcr.io/github/gh-aw-firewall/api-proxy:0.29.11@sha256:88d2d0e315a504d93fd4fb8847fd0f6b7f4469f41a6fc6047b3dc9654c56ab2c"},{"image":"ghcr.io/github/gh-aw-firewall/squid:0.29.11","digest":"sha256:861739ecf924dd2db5e5fb652db2ad82aaafd1615623297ddabc8f41a36b2847","pinned_image":"ghcr.io/github/gh-aw-firewall/squid:0.29.11@sha256:861739ecf924dd2db5e5fb652db2ad82aaafd1615623297ddabc8f41a36b2847"},{"image":"ghcr.io/github/gh-aw-mcpg:v0.5.6","digest":"sha256:342cd624e1f179d91be2de7a146fc4f387092e62e6c8a47506d7932e113d2311","pinned_image":"ghcr.io/github/gh-aw-mcpg:v0.5.6@sha256:342cd624e1f179d91be2de7a146fc4f387092e62e6c8a47506d7932e113d2311"},{"image":"ghcr.io/github/gh-aw-node","digest":"sha256:8735428c2d4e602f90781ba0c571c400e8ff93c7ee1508a75d71f87e34e415cc","pinned_image":"ghcr.io/github/gh-aw-node@sha256:8735428c2d4e602f90781ba0c571c400e8ff93c7ee1508a75d71f87e34e415cc"},{"image":"ghcr.io/github/github-mcp-server:v2.1.0","digest":"sha256:f6056fc10bfffcc8c81a6417a2e9ca12808647e8dd6049642a4feaadee0e0f8a","pinned_image":"ghcr.io/github/github-mcp-server:v2.1.0@sha256:f6056fc10bfffcc8c81a6417a2e9ca12808647e8dd6049642a4feaadee0e0f8a"}],"memory_validation_scripts":[{"memory":"repo-memory:default","sha256":"577f2c79a78705e2e4e0a0fb65dc41bb0083393c6349d382c2f36da097f97c69"}],"mcp_servers":[{"name":"github","tools":["get_commit","get_file_contents","get_label","get_latest_release","get_me","get_pull_request","get_pull_request_comments","get_pull_request_diff","get_pull_request_files","get_pull_request_review_comments","get_pull_request_reviews","get_pull_request_status","get_release_by_tag","get_tag","issue_read","list_branches","list_commits","list_issue_types","list_issues","list_label","list_pull_requests","list_releases","list_starred_repositories","list_tags","pull_request_read","search_code","search_issues","search_pull_requests","search_repositories"]},{"name":"safeoutputs","tools":["add_comment","add_labels","close_issue","create_issue","create_pull_request","noop","remove_labels","report_incomplete","report_missing_data","report_missing_tool","update_issue","update_pull_request"]}],"threat_detection":{"mode":"enabled"},"admission":false,"agent_metadata":{}}
 # This file was automatically generated by gh-aw (v1.2.2). DO NOT EDIT. To debug this workflow, load the skill at https://github.com/github/gh-aw/blob/main/debug.md
 #
 #    ___                   _   _
@@ -124,7 +124,7 @@ jobs:
   activation:
     name: activation
     needs: pre_activation
-    if: "needs.pre_activation.outputs.activated == 'true' && ((github.event_name != 'issue_comment' ||\n    (github.event.comment.user.type == 'User' &&\n     format('{0}', github.event.comment.user.id) != vars.MAINTAINER_AGENT_PUBLISHER_ID &&\n     (github.event.issue.pull_request != null && github.event.action == 'created' && github.event.comment.body == '/maintainer-agent fix' ||\n      github.event.issue.pull_request == null &&\n      (github.event.comment.body != '/maintainer-agent approve' || github.run_attempt == '1') &&\n      !(github.event.comment.body == '/maintainer-agent discuss' ||\n                                                  startsWith(github.event.comment.body, '/maintainer-agent discuss '))))) && ((github.event_name == 'issue_comment') && (github.event_name == 'issue_comment' && (startsWith(github.event.comment.body, '/maintainer-agent ') || startsWith(github.event.comment.body, '/maintainer-agent\n') || startsWith(github.event.comment.body, '/maintainer-agent\r') || github.event.comment.body == '/maintainer-agent') && github.event.issue.pull_request == null || github.event_name == 'issue_comment' && (startsWith(github.event.comment.body, '/maintainer-agent ') || startsWith(github.event.comment.body, '/maintainer-agent\n') || startsWith(github.event.comment.body, '/maintainer-agent\r') || github.event.comment.body == '/maintainer-agent') && github.event.issue.pull_request != null) || !(github.event_name == 'issue_comment')))"
+    if: "needs.pre_activation.outputs.activated == 'true' && ((github.event_name != 'issue_comment' ||\n    (github.event.comment.user.type == 'User' &&\n     format('{0}', github.event.comment.user.id) != vars.MAINTAINER_AGENT_PUBLISHER_ID &&\n     (github.event.issue.pull_request == null &&\n      (github.event.comment.body != '/maintainer-agent approve' || github.run_attempt == '1') &&\n      !(github.event.comment.body == '/maintainer-agent discuss' ||\n                                                  startsWith(github.event.comment.body, '/maintainer-agent discuss '))))) && ((github.event_name == 'issue_comment') && (github.event_name == 'issue_comment' && (startsWith(github.event.comment.body, '/maintainer-agent ') || startsWith(github.event.comment.body, '/maintainer-agent\n') || startsWith(github.event.comment.body, '/maintainer-agent\r') || github.event.comment.body == '/maintainer-agent') && github.event.issue.pull_request == null) || !(github.event_name == 'issue_comment')))"
     runs-on: ubuntu-slim
     # Permissions for the activation job (workflow permissions default to none).
     permissions:
@@ -392,12 +392,12 @@ jobs:
           GH_AW_OTLP_LOGS_ENABLED: ""
           GH_AW_OTLP_LOGS_MAX_BYTES: ""
           GH_AW_PROMPT: ${{ runner.temp }}/gh-aw/aw-prompts/prompt.txt
-          GH_AW_PROMPT_CONFIG: "{\"items\":[{\"content_env\":\"GH_AW_PROMPT_CONTENT_0000\"},{\"file\":\"xpia.md\"},{\"file\":\"temp_folder_prompt.md\"},{\"file\":\"markdown.md\"},{\"file\":\"repo_memory_prompt.md\"},{\"file\":\"safe_outputs_mcp_transport_prompt.md\"},{\"file\":\"safe_outputs_prompt.md\"},{\"content_env\":\"GH_AW_PROMPT_CONTENT_0001\"},{\"file\":\"safe_outputs_create_pull_request.md\"},{\"file\":\"safe_outputs_push_to_pr_branch.md\"},{\"content_env\":\"GH_AW_PROMPT_CONTENT_0002\"},{\"file\":\"mcp_cli_tools_with_safeoutputs_prompt.md\"},{\"content_env\":\"GH_AW_PROMPT_CONTENT_0003\"},{\"file\":\"github_mcp_tools_with_safeoutputs_prompt.md\"},{\"content_env\":\"GH_AW_PROMPT_CONTENT_0004\"},{\"author_file\":\".github/workflows/maintainer-agent.md\"}],\"system_item_count\":15,\"author_expressions\":{\"github.event.comment.id\":\"GH_AW_GITHUB_EVENT_COMMENT_ID\",\"github.event.issue.number\":\"GH_AW_GITHUB_EVENT_ISSUE_NUMBER\",\"inputs.command\":\"GH_AW_INPUTS_COMMAND\",\"steps.sanitized.outputs.text\":\"GH_AW_STEPS_SANITIZED_OUTPUTS_TEXT\",\"steps.sanitized.outputs.text || inputs.command\":\"GH_AW_EXPR_1DD9F1B7\"}}"
+          GH_AW_PROMPT_CONFIG: "{\"items\":[{\"content_env\":\"GH_AW_PROMPT_CONTENT_0000\"},{\"file\":\"xpia.md\"},{\"file\":\"temp_folder_prompt.md\"},{\"file\":\"markdown.md\"},{\"file\":\"repo_memory_prompt.md\"},{\"file\":\"safe_outputs_mcp_transport_prompt.md\"},{\"file\":\"safe_outputs_prompt.md\"},{\"content_env\":\"GH_AW_PROMPT_CONTENT_0001\"},{\"file\":\"safe_outputs_create_pull_request.md\"},{\"content_env\":\"GH_AW_PROMPT_CONTENT_0002\"},{\"file\":\"mcp_cli_tools_with_safeoutputs_prompt.md\"},{\"content_env\":\"GH_AW_PROMPT_CONTENT_0003\"},{\"file\":\"github_mcp_tools_with_safeoutputs_prompt.md\"},{\"content_env\":\"GH_AW_PROMPT_CONTENT_0004\"},{\"author_file\":\".github/workflows/maintainer-agent.md\"}],\"system_item_count\":14,\"author_expressions\":{\"github.event.comment.id\":\"GH_AW_GITHUB_EVENT_COMMENT_ID\",\"github.event.issue.number\":\"GH_AW_GITHUB_EVENT_ISSUE_NUMBER\",\"inputs.command\":\"GH_AW_INPUTS_COMMAND\",\"steps.sanitized.outputs.text\":\"GH_AW_STEPS_SANITIZED_OUTPUTS_TEXT\",\"steps.sanitized.outputs.text || inputs.command\":\"GH_AW_EXPR_1DD9F1B7\"}}"
           GH_AW_PROMPT_CONTENT_0000: |
             <system>
           GH_AW_PROMPT_CONTENT_0001: |
             <safe-output-tools>
-            Tools: add_comment(max:5), create_issue(max:4), close_issue, update_issue(max:3), create_pull_request, update_pull_request, reply_to_pull_request_review_comment(max:30), add_labels(max:4), remove_labels(max:4), push_to_pull_request_branch, report_missing_tool, report_missing_data, noop(max:2)
+            Tools: add_comment(max:5), create_issue(max:4), close_issue, update_issue(max:3), create_pull_request, update_pull_request, add_labels(max:4), remove_labels(max:4), report_missing_tool, report_missing_data, noop(max:2)
           GH_AW_PROMPT_CONTENT_0002: |
             </safe-output-tools>
           GH_AW_PROMPT_CONTENT_0003: |+
@@ -678,11 +678,9 @@ jobs:
       - command-preflight
       - migrate-memory
       - reconcile-snoozes
-      - validate-pr-command
     if: >
       (needs.activation.outputs.daily_ai_credits_exceeded != 'true') && ((always() && !cancelled() &&
       needs.activation.result == 'success' &&
-      (needs.validate-pr-command.result == 'success' || needs.validate-pr-command.result == 'skipped') &&
       needs.migrate-memory.result == 'success' &&
       (needs.claim-approval.result == 'success' || needs.claim-approval.result == 'skipped') &&
       (needs.reconcile-snoozes.result == 'success' || needs.reconcile-snoozes.result == 'skipped') &&
@@ -845,8 +843,7 @@ jobs:
             if (context.eventName === "issue_comment") {
               const isPR = Boolean(context.payload.issue?.pull_request);
               const command = context.payload.comment?.body;
-              if (isPR && command === "/maintainer-agent fix") mode = "pr-fix";
-              else if (!isPR && command === "/maintainer-agent approve") mode = "finding-approval";
+              if (!isPR && command === "/maintainer-agent approve") mode = "finding-approval";
               else if (!isPR) mode = "command";
               else throw new Error("Unsupported PR command");
             } else if (context.eventName === "workflow_dispatch") {
@@ -859,18 +856,6 @@ jobs:
             fs.mkdirSync("/tmp/gh-aw/maintainer-agent", { recursive: true });
             fs.writeFileSync("/tmp/gh-aw/maintainer-agent/mode.json", JSON.stringify({ mode }) + "\n");
             core.info(`Trusted run mode: ${mode}`);
-      - name: Download trusted fix context
-        if: github.event_name == 'issue_comment' && github.event.issue.pull_request != null && github.event.comment.body == '/maintainer-agent fix'
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        env:
-          GH_HOST: ${{ env.GH_HOST || 'github.com' }}
-          GH_REPO: ${{ github.repository }}
-          GITHUB_API_URL: https://localhost:18443/api/v3
-          GITHUB_GRAPHQL_URL: https://localhost:18443/api/graphql
-          NODE_EXTRA_CA_CERTS: /tmp/gh-aw/proxy-logs/proxy-tls/ca.crt
-        with:
-          name: maintainer-fix-context
-          path: /tmp/gh-aw/maintainer-fix
       - name: Download trusted approval design
         if: github.event_name == 'issue_comment' && github.event.issue.pull_request == null && github.event.comment.body == '/maintainer-agent approve'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -883,27 +868,6 @@ jobs:
         with:
           name: maintainer-approval-design
           path: /tmp/gh-aw/maintainer-approval
-      - name: Verify trusted fix context before AI execution
-        if: github.event_name == 'issue_comment' && github.event.issue.pull_request != null && github.event.comment.body == '/maintainer-agent fix'
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
-        env:
-          GH_HOST: ${{ env.GH_HOST || 'github.com' }}
-          GH_REPO: ${{ github.repository }}
-          GITHUB_API_URL: https://localhost:18443/api/v3
-          GITHUB_GRAPHQL_URL: https://localhost:18443/api/graphql
-          NODE_EXTRA_CA_CERTS: /tmp/gh-aw/proxy-logs/proxy-tls/ca.crt
-          VALIDATED_HEAD_SHA: ${{ needs.validate-pr-command.outputs.head-sha }}
-        with:
-          script: |
-            const fs = require("node:fs");
-            const snapshot = JSON.parse(fs.readFileSync("/tmp/gh-aw/maintainer-fix/fix.json", "utf8"));
-            if (snapshot.version !== 1 ||
-                snapshot.trigger?.commentId !== context.payload.comment.id ||
-                snapshot.pr?.number !== context.payload.issue.number ||
-                !/^[a-f0-9]{40}$/.test(process.env.VALIDATED_HEAD_SHA ?? "") ||
-                snapshot.pr?.headSha !== process.env.VALIDATED_HEAD_SHA) {
-              throw new Error("Trusted fix context does not match the triggering PR, comment, or verified head.");
-            }
       - name: Check out repository for facts and agent
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         env:
@@ -1124,42 +1088,6 @@ jobs:
           name: maintainer-area-facts
           path: /tmp/gh-aw/maintainer-agent/facts.json
           retention-days: ${{ vars.GH_AW_DEFAULT_ARTIFACT_RETENTION_DAYS || '1' }}
-      - name: Require validated PR commit for fix
-        if: github.event_name == 'issue_comment' && github.event.issue.pull_request != null
-        run: |
-          if [[ ! "$VALIDATED_HEAD_SHA" =~ ^[a-f0-9]{40}$ ]]; then
-            echo "::error::The agent PR commit could not be verified; refusing to run the fix."
-            exit 1
-          fi
-          if ! git cat-file -e "$VALIDATED_HEAD_SHA^{commit}"; then
-            echo "::error::The verified agent PR commit is unavailable; refusing to run the fix."
-            exit 1
-          fi
-          if ! git diff --quiet "$GITHUB_SHA" "$VALIDATED_HEAD_SHA" -- .github .agents .claude .codex .gemini .pi AGENTS.md; then
-            echo "::error::The PR's protected agent configuration differs from the workflow's base commit. Update the PR branch from the default branch and remove any PR-specific changes to protected configuration, then post a new /maintainer-agent fix comment."
-            git diff --name-only "$GITHUB_SHA" "$VALIDATED_HEAD_SHA" -- .github .agents .claude .codex .gemini .pi AGENTS.md
-            exit 1
-          fi
-        env:
-          GH_HOST: ${{ env.GH_HOST || 'github.com' }}
-          GH_REPO: ${{ github.repository }}
-          GITHUB_API_URL: https://localhost:18443/api/v3
-          GITHUB_GRAPHQL_URL: https://localhost:18443/api/graphql
-          NODE_EXTRA_CA_CERTS: /tmp/gh-aw/proxy-logs/proxy-tls/ca.crt
-          VALIDATED_HEAD_SHA: ${{ needs.validate-pr-command.outputs.head-sha }}
-      - name: Check out validated agent PR for fix
-        if: github.event_name == 'issue_comment' && github.event.issue.pull_request != null
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        env:
-          GH_HOST: ${{ env.GH_HOST || 'github.com' }}
-          GH_REPO: ${{ github.repository }}
-          GITHUB_API_URL: https://localhost:18443/api/v3
-          GITHUB_GRAPHQL_URL: https://localhost:18443/api/graphql
-          NODE_EXTRA_CA_CERTS: /tmp/gh-aw/proxy-logs/proxy-tls/ca.crt
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-          ref: ${{ needs.validate-pr-command.outputs.head-sha }}
       - name: Configure Git credentials
         env:
           GH_AW_GIT_REPOSITORY: ${{ github.repository }}
@@ -1224,7 +1152,7 @@ jobs:
         env:
           GH_AW_FILE_ROOT: "${{ runner.temp }}/gh-aw"
           GH_AW_FILE_CONFIG: "{\"files\":[{\"path\":\"safeoutputs/config.json\",\"content_env\":\"GH_AW_SAFE_OUTPUTS_CONFIG\"}]}"
-          GH_AW_SAFE_OUTPUTS_CONFIG: "{\"add_comment\":{\"max\":5,\"target\":\"*\"},\"add_labels\":{\"allowed\":[\"agent:blocked\",\"agent:snoozed\",\"agent:awaiting-maintainer\"],\"max\":4,\"target\":\"*\"},\"close_issue\":{\"max\":1,\"required_title_prefix\":\"[maintainer-agent] \",\"target\":\"*\"},\"create_issue\":{\"allowed_labels\":[\"agent:finding\",\"agent:awaiting-maintainer\",\"agent:activity\",\"agent:new-feature\",\"agent:sdk-v9-migration\",\"new-resource\",\"new-operation\",\"new-field\",\"sdk-v9\"],\"labels\":[\"maintainer-agent\"],\"max\":4,\"max_issue_artifact_size\":1048576,\"max_issue_artifacts\":10,\"title_prefix\":\"[maintainer-agent] \"},\"create_pull_request\":{\"draft\":true,\"fallback_as_issue\":false,\"labels\":[\"maintainer-agent\"],\"max\":1,\"max_patch_files\":100,\"max_patch_size\":4096,\"preserve_branch_name\":true,\"protect_top_level_dot_folders\":true,\"protected_files\":[\"package.json\",\"bun.lockb\",\"bunfig.toml\",\"deno.json\",\"deno.jsonc\",\"deno.lock\",\"global.json\",\"NuGet.Config\",\"Directory.Packages.props\",\"mix.exs\",\"mix.lock\",\"go.mod\",\"go.sum\",\"stack.yaml\",\"stack.yaml.lock\",\"pom.xml\",\"build.gradle\",\"build.gradle.kts\",\"settings.gradle\",\"settings.gradle.kts\",\"gradle.properties\",\"package-lock.json\",\"yarn.lock\",\"pnpm-lock.yaml\",\"npm-shrinkwrap.json\",\"requirements.txt\",\"Pipfile\",\"Pipfile.lock\",\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"Gemfile\",\"Gemfile.lock\",\"uv.lock\",\"CODEOWNERS\",\"DESIGN.md\",\"README.md\",\"CONTRIBUTING.md\",\"SECURITY.md\",\"CODE_OF_CONDUCT.md\",\"AGENTS.md\"],\"protected_files_policy\":\"request-review\",\"title_prefix\":\"[maintainer-agent] \"},\"create_report_incomplete_issue\":{},\"noop\":{\"max\":2,\"report-as-issue\":\"false\"},\"push_repo_memory\":{\"memories\":[{\"allowed_extensions\":[\".json\"],\"dir\":\"/tmp/gh-aw/repo-memory/default\",\"format_json\":true,\"id\":\"default\",\"max_file_count\":1,\"max_file_size\":65536,\"max_patch_size\":65536,\"validation\":{\"script\":\"const fs = require(\\\"node:fs\\\");\\nconst path = require(\\\"node:path\\\");\\nconst fail = message => { throw new Error(`notes.json: ${message}`); };\\nconst validBase = value => typeof value === \\\"string\\\" && /^([a-f0-9]{40}|none)$/.test(value);\\nif (typeof memoryPhase !== \\\"undefined\\\" && memoryPhase === \\\"push\\\") {\\n  // The save must replace exactly the notes.json this run started from; otherwise a newer edit would be lost.\\n  // In the save job, GITHUB_WORKSPACE is the memory branch checkout that this save is written on top of.\\n  const { execFileSync } = require(\\\"node:child_process\\\");\\n  const git = args => execFileSync(\\\"git\\\", [\\\"-C\\\", process.env.GITHUB_WORKSPACE ?? \\\"\\\", ...args],\\n    { encoding: \\\"utf8\\\", stdio: [\\\"ignore\\\", \\\"pipe\\\", \\\"ignore\\\"] }).trim();\\n  let replacedCommit;\\n  try {\\n    replacedCommit = git([\\\"rev-parse\\\", \\\"--verify\\\", \\\"FETCH_HEAD^{commit}\\\"]);\\n    const head = git([\\\"rev-parse\\\", \\\"--verify\\\", \\\"HEAD^{commit}\\\"]);\\n    if (head !== replacedCommit && git([\\\"rev-parse\\\", \\\"--verify\\\", \\\"HEAD~1^{commit}\\\"]) !== replacedCommit) {\\n      throw new Error(\\\"unexpected history\\\");\\n    }\\n  } catch {\\n    fail(\\\"cannot identify the memory version this save replaces; memory save blocked\\\");\\n  }\\n  let replaced = \\\"none\\\";\\n  try {\\n    replaced = git([\\\"rev-parse\\\", \\\"--verify\\\", \\\"--quiet\\\", replacedCommit + \\\":notes.json\\\"]);\\n  } catch {}\\n  const saved = JSON.parse(fs.readFileSync(path.join(memoryRoot, \\\"notes.json\\\"), \\\"utf8\\\"));\\n  if (!validBase(saved?.base_blob)) fail(\\\"base_blob is required when saving; memory save blocked\\\");\\n  if (saved.base_blob !== replaced) {\\n    fail(\\\"the memory branch changed during this run; memory save blocked so the newer version is not overwritten. \\\" +\\n      \\\"Check the branch, then run the workflow again\\\");\\n  }\\n  if (memorySourceJobResult !== \\\"success\\\") fail(\\\"agent execution did not succeed; memory save blocked\\\");\\n  const evidenceDir = \\\"/tmp/gh-aw/safe-outputs-items\\\";\\n  const evidencePath = path.join(evidenceDir, \\\"safe-output-outcomes.jsonl\\\");\\n  if (!fs.existsSync(evidencePath) || fs.existsSync(path.join(evidenceDir, \\\"safe-output-errors.json\\\"))) {\\n    fail(\\\"publication evidence is missing or reports a failure; memory save blocked\\\");\\n  }\\n  const outcomes = fs.readFileSync(evidencePath, \\\"utf8\\\").trim().split(\\\"\\\\n\\\").map(line => JSON.parse(line));\\n  const pending = JSON.parse(fs.readFileSync(path.join(memoryRoot, \\\"notes.json\\\"), \\\"utf8\\\")).publication;\\n  if (!Array.isArray(pending) || outcomes.some(item => ![\\\"success\\\", \\\"warning\\\"].includes(item.status) ||\\n      typeof item.type !== \\\"string\\\" || item.staged === true) ||\\n      pending.some(id => !outcomes.some(item => item.output_id === id)) ||\\n      outcomes.some(item => !pending.includes(item.output_id) &&\\n        !(item.type === \\\"noop\\\" && item.status === \\\"success\\\"))) {\\n    fail(\\\"publication did not complete successfully; memory save blocked\\\");\\n  }\\n}\\nconst notesPath = path.join(memoryRoot, \\\"notes.json\\\");\\nconst memoryEntries = fs.readdirSync(memoryRoot, { withFileTypes: true })\\n  .filter(entry => entry.name !== \\\".git\\\");\\nif (memoryEntries.length !== 1 || !memoryEntries[0].isFile() || memoryEntries[0].name !== \\\"notes.json\\\") {\\n  fail(`must be the only file in repo memory; found: ${memoryEntries.map(entry => entry.name).join(\\\", \\\") || \\\"(none)\\\"}`);\\n}\\nif (!fs.existsSync(notesPath)) fail(\\\"missing (create an initial notes.json that matches schema version 1)\\\");\\nconst data = JSON.parse(fs.readFileSync(notesPath, \\\"utf8\\\"));\\nconst isObject = value => value !== null && typeof value === \\\"object\\\" && !Array.isArray(value);\\nconst exactKeys = (value, keys) => isObject(value) && Object.keys(value).sort().join(\\\",\\\") === [...keys].sort().join(\\\",\\\");\\nconst validDate = value => typeof value === \\\"string\\\" && /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(value);\\nconst validText = (value, maximum) => typeof value === \\\"string\\\" && value.length > 0 && value.length <= maximum;\\nconst validAreaId = value => typeof value === \\\"string\\\" && /^[a-z0-9][a-z0-9-]{0,99}$/.test(value);\\nconst nullOr = (value, check) => value === null || check(value);\\nconst positive = value => Number.isInteger(value) && value > 0;\\nconst unique = (entries, key, label) => {\\n  const values = entries.map(key);\\n  if (new Set(values).size !== values.length) fail(`${label} must be unique`);\\n};\\n\\nconst keys = [\\\"version\\\", \\\"sdk\\\", \\\"spec\\\", \\\"findings\\\", \\\"approvals\\\", \\\"activity\\\"];\\nif (Object.hasOwn(data, \\\"areas\\\")) keys.push(\\\"areas\\\");\\nif (typeof memoryPhase !== \\\"undefined\\\" && memoryPhase === \\\"push\\\" && !Object.hasOwn(data, \\\"areas\\\")) {\\n  fail(\\\"areas are required after memory initialization\\\");\\n}\\nif (Object.hasOwn(data, \\\"publication\\\")) keys.push(\\\"publication\\\");\\nif (Object.hasOwn(data, \\\"base_blob\\\")) keys.push(\\\"base_blob\\\");\\nif (!exactKeys(data, keys)) fail(\\\"must contain exactly the supported schema version fields and optional areas/publication/base_blob\\\");\\nif (Object.hasOwn(data, \\\"base_blob\\\") && !validBase(data.base_blob)) fail(\\\"base_blob must be a Git blob ID or none\\\");\\nif (Object.hasOwn(data, \\\"publication\\\") && (!Array.isArray(data.publication) ||\\n    data.publication.length > 40 || data.publication.some(id => typeof id !== \\\"string\\\" ||\\n      id.length !== 15 || !/^so_[A-Za-z0-9_-]{12}$/.test(id)) ||\\n    new Set(data.publication).size !== data.publication.length)) {\\n  fail(\\\"publication must contain at most 40 distinct safe-output IDs\\\");\\n}\\nif (data.version !== 1) fail(\\\"version must be 1\\\");\\nif (!exactKeys(data.sdk, [\\\"v9_seen\\\", \\\"checked_at\\\"])) fail(\\\"sdk must contain exactly v9_seen and checked_at\\\");\\nif (!nullOr(data.sdk.v9_seen, v => validText(v, 100))) fail(\\\"sdk.v9_seen must be null or a version\\\");\\nif (!nullOr(data.sdk.checked_at, validDate)) fail(\\\"sdk.checked_at must be null or YYYY-MM-DD\\\");\\nif (!exactKeys(data.spec, [\\\"sha256\\\", \\\"checked_at\\\"])) fail(\\\"spec must contain exactly sha256 and checked_at\\\");\\nif (!nullOr(data.spec.sha256, v => /^[a-f0-9]{64}$/.test(v))) fail(\\\"spec.sha256 must be null or a SHA-256\\\");\\nif (!nullOr(data.spec.checked_at, validDate)) fail(\\\"spec.checked_at must be null or YYYY-MM-DD\\\");\\n\\nconst kinds = new Set([\\\"new-resource\\\", \\\"new-operation\\\", \\\"new-field\\\", \\\"sdk-v9\\\"]);\\nconst states = new Set([\\\"awaiting-maintainer\\\", \\\"approved\\\", \\\"pr-open\\\", \\\"merged\\\", \\\"closed\\\", \\\"blocked\\\"]);\\nif (!Array.isArray(data.findings) || data.findings.length > 150) fail(\\\"findings must be an array of at most 150 entries\\\");\\nfor (const [index, entry] of data.findings.entries()) {\\n  if (!exactKeys(entry, [\\\"key\\\", \\\"issue\\\", \\\"priority\\\", \\\"kind\\\", \\\"state\\\", \\\"pr\\\", \\\"updated_at\\\"])) fail(`invalid findings entry at index ${index}`);\\n  if (!validText(entry.key, 120)) fail(`invalid finding key at index ${index}`);\\n  if (!positive(entry.issue)) fail(`invalid finding issue at index ${index}`);\\n  if (![\\\"P1\\\", \\\"P2\\\"].includes(entry.priority)) fail(`invalid finding priority at index ${index}`);\\n  if (!kinds.has(entry.kind)) fail(`invalid finding kind at index ${index}`);\\n  if (!states.has(entry.state)) fail(`invalid finding state at index ${index}`);\\n  if (!nullOr(entry.pr, positive)) fail(`invalid finding PR at index ${index}`);\\n  if (!validDate(entry.updated_at)) fail(`invalid finding date at index ${index}`);\\n}\\nunique(data.findings, entry => entry.issue, \\\"finding issue numbers\\\");\\n\\nif (!Array.isArray(data.approvals) || data.approvals.length > 100) fail(\\\"approvals must be an array of at most 100 entries\\\");\\nfor (const [index, entry] of data.approvals.entries()) {\\n  if (!exactKeys(entry, [\\\"issue\\\", \\\"comment_id\\\", \\\"used_at\\\"])) fail(`invalid approvals entry at index ${index}`);\\n  if (!positive(entry.issue) || !positive(entry.comment_id)) fail(`invalid approval numbers at index ${index}`);\\n  if (!validDate(entry.used_at)) fail(`invalid approval date at index ${index}`);\\n}\\nunique(data.approvals, entry => entry.comment_id, \\\"approval comment IDs\\\");\\n\\nif (!exactKeys(data.activity, [\\\"issue\\\", \\\"month\\\"])) fail(\\\"activity must contain exactly issue and month\\\");\\nif (!nullOr(data.activity.issue, positive)) fail(\\\"activity.issue must be null or an issue number\\\");\\nif (!nullOr(data.activity.month, v => /^[0-9]{4}-[0-9]{2}$/.test(v))) fail(\\\"activity.month must be null or YYYY-MM\\\");\\nif ((data.activity.issue === null) !== (data.activity.month === null)) {\\n  fail(\\\"activity issue and month must both be null or both identify a confirmed issue\\\");\\n}\\nif (Object.hasOwn(data, \\\"areas\\\")) {\\nconst areaKeys = [\\\"next_area\\\", \\\"retry_area\\\", \\\"history\\\", \\\"unfinished\\\", \\\"spec_operations\\\"];\\nif (Object.hasOwn(data.areas ?? {}, \\\"run_result\\\")) areaKeys.push(\\\"run_result\\\");\\nif (!exactKeys(data.areas, areaKeys)) {\\n  fail(\\\"areas must contain exactly next_area, retry_area, history, unfinished, spec_operations, and optional run_result\\\");\\n}\\nif (Object.hasOwn(data.areas, \\\"run_result\\\") && !nullOr(data.areas.run_result, value =>\\n    exactKeys(value, [\\\"area\\\", \\\"result\\\"]) && validAreaId(value.area) &&\\n    [\\\"complete\\\", \\\"incomplete\\\"].includes(value.result))) {\\n  fail(\\\"areas.run_result must be null or exactly { area, result } with result complete or incomplete\\\");\\n}\\nif (!validAreaId(data.areas.next_area)) fail(\\\"areas.next_area must be a lowercase area ID\\\");\\nif (!nullOr(data.areas.retry_area, validAreaId)) fail(\\\"areas.retry_area must be null or a lowercase area ID\\\");\\nif (data.areas.retry_area !== null && data.areas.retry_area !== data.areas.next_area) {\\n  fail(\\\"areas.retry_area must equal areas.next_area\\\");\\n}\\nif (!isObject(data.areas.history) || Object.keys(data.areas.history).length > 100) {\\n  fail(\\\"areas.history must be an object with at most 100 area entries\\\");\\n}\\nfor (const [area, visit] of Object.entries(data.areas.history)) {\\n  if (!validAreaId(area) ||\\n      !exactKeys(visit, [\\\"last_visit\\\", \\\"result\\\", \\\"incomplete_visits\\\"]) ||\\n      !validDate(visit.last_visit) || ![\\\"complete\\\", \\\"incomplete\\\"].includes(visit.result) ||\\n      !Number.isInteger(visit.incomplete_visits) || visit.incomplete_visits < 0 ||\\n      visit.incomplete_visits > 100 ||\\n      (visit.result === \\\"complete\\\" && visit.incomplete_visits !== 0) ||\\n      (visit.result === \\\"incomplete\\\" && visit.incomplete_visits < 1)) {\\n    fail(`invalid area history entry for ${area}`);\\n  }\\n}\\nif (!Array.isArray(data.areas.unfinished) || data.areas.unfinished.length > 100) {\\n  fail(\\\"areas.unfinished must be an array of at most 100 items\\\");\\n}\\nfor (const [index, item] of data.areas.unfinished.entries()) {\\n  if (!exactKeys(item, [\\\"id\\\", \\\"area\\\", \\\"summary\\\", \\\"next_action\\\", \\\"noticed_at\\\", \\\"source_operation\\\"]) ||\\n      !/^[a-z0-9][a-z0-9-]{0,79}$/.test(item.id) || !validAreaId(item.area) ||\\n      !validText(item.summary, 500) || !validText(item.next_action, 500) ||\\n      !validDate(item.noticed_at) ||\\n      !nullOr(item.source_operation, v => validText(v, 300))) {\\n    fail(`invalid unfinished area item at index ${index}`);\\n  }\\n}\\nunique(data.areas.unfinished, item => item.id, \\\"unfinished area item IDs\\\");\\nif (!(data.areas.spec_operations === null || (Array.isArray(data.areas.spec_operations) &&\\n    data.areas.spec_operations.length <= 2000 &&\\n    data.areas.spec_operations.every(value => validText(value, 300)) &&\\n    new Set(data.areas.spec_operations).size === data.areas.spec_operations.length))) {\\n  fail(\\\"areas.spec_operations must be null or a unique array of at most 2000 operation IDs\\\");\\n}\\n}\\nconsole.log(\\\"maintainer-agent notes.json conforms to schema\\\");\\n\",\"script_required\":true,\"timeout\":60}}]},\"push_to_pull_request_branch\":{\"fallback_as_pull_request\":false,\"if_no_changes\":\"warn\",\"max\":1,\"max_patch_size\":4096,\"protect_top_level_dot_folders\":true,\"protected_files\":[\"package.json\",\"bun.lockb\",\"bunfig.toml\",\"deno.json\",\"deno.jsonc\",\"deno.lock\",\"global.json\",\"NuGet.Config\",\"Directory.Packages.props\",\"mix.exs\",\"mix.lock\",\"go.mod\",\"go.sum\",\"stack.yaml\",\"stack.yaml.lock\",\"pom.xml\",\"build.gradle\",\"build.gradle.kts\",\"settings.gradle\",\"settings.gradle.kts\",\"gradle.properties\",\"package-lock.json\",\"yarn.lock\",\"pnpm-lock.yaml\",\"npm-shrinkwrap.json\",\"requirements.txt\",\"Pipfile\",\"Pipfile.lock\",\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"Gemfile\",\"Gemfile.lock\",\"uv.lock\",\"CODEOWNERS\",\"DESIGN.md\",\"README.md\",\"CONTRIBUTING.md\",\"SECURITY.md\",\"CODE_OF_CONDUCT.md\",\"AGENTS.md\"],\"protected_files_policy\":\"request-review\",\"target\":\"*\",\"title_prefix\":\"[maintainer-agent] \"},\"remove_labels\":{\"allowed\":[\"agent:snoozed\",\"agent:awaiting-maintainer\"],\"max\":4,\"target\":\"*\"},\"reply_to_pull_request_review_comment\":{\"max\":30,\"target\":\"*\"},\"report_incomplete\":{},\"report_missing_data\":{},\"report_missing_tool\":{},\"update_issue\":{\"allow_body\":true,\"max\":3,\"max_issue_artifact_size\":1048576,\"max_issue_artifacts\":10,\"required_title_prefix\":\"[maintainer-agent] \",\"target\":\"*\"},\"update_pull_request\":{\"allow_body\":true,\"allow_title\":true,\"max\":1,\"required_title_prefix\":\"[maintainer-agent] \",\"target\":\"*\",\"update_branch\":false,\"update_branch_stacks\":true}}"
+          GH_AW_SAFE_OUTPUTS_CONFIG: "{\"add_comment\":{\"max\":5,\"target\":\"*\"},\"add_labels\":{\"allowed\":[\"agent:blocked\",\"agent:snoozed\",\"agent:awaiting-maintainer\"],\"max\":4,\"target\":\"*\"},\"close_issue\":{\"max\":1,\"required_title_prefix\":\"[maintainer-agent] \",\"target\":\"*\"},\"create_issue\":{\"allowed_labels\":[\"agent:finding\",\"agent:awaiting-maintainer\",\"agent:activity\",\"agent:new-feature\",\"agent:sdk-v9-migration\",\"new-resource\",\"new-operation\",\"new-field\",\"sdk-v9\"],\"labels\":[\"maintainer-agent\"],\"max\":4,\"max_issue_artifact_size\":1048576,\"max_issue_artifacts\":10,\"title_prefix\":\"[maintainer-agent] \"},\"create_pull_request\":{\"draft\":true,\"fallback_as_issue\":false,\"labels\":[\"maintainer-agent\"],\"max\":1,\"max_patch_files\":100,\"max_patch_size\":4096,\"preserve_branch_name\":true,\"protect_top_level_dot_folders\":true,\"protected_files\":[\"package.json\",\"bun.lockb\",\"bunfig.toml\",\"deno.json\",\"deno.jsonc\",\"deno.lock\",\"global.json\",\"NuGet.Config\",\"Directory.Packages.props\",\"mix.exs\",\"mix.lock\",\"go.mod\",\"go.sum\",\"stack.yaml\",\"stack.yaml.lock\",\"pom.xml\",\"build.gradle\",\"build.gradle.kts\",\"settings.gradle\",\"settings.gradle.kts\",\"gradle.properties\",\"package-lock.json\",\"yarn.lock\",\"pnpm-lock.yaml\",\"npm-shrinkwrap.json\",\"requirements.txt\",\"Pipfile\",\"Pipfile.lock\",\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"Gemfile\",\"Gemfile.lock\",\"uv.lock\",\"CODEOWNERS\",\"DESIGN.md\",\"README.md\",\"CONTRIBUTING.md\",\"SECURITY.md\",\"CODE_OF_CONDUCT.md\",\"AGENTS.md\"],\"protected_files_policy\":\"request-review\",\"title_prefix\":\"[maintainer-agent] \"},\"create_report_incomplete_issue\":{},\"noop\":{\"max\":2,\"report-as-issue\":\"false\"},\"push_repo_memory\":{\"memories\":[{\"allowed_extensions\":[\".json\"],\"dir\":\"/tmp/gh-aw/repo-memory/default\",\"format_json\":true,\"id\":\"default\",\"max_file_count\":1,\"max_file_size\":65536,\"max_patch_size\":65536,\"validation\":{\"script\":\"const fs = require(\\\"node:fs\\\");\\nconst path = require(\\\"node:path\\\");\\nconst fail = message => { throw new Error(`notes.json: ${message}`); };\\nconst validBase = value => typeof value === \\\"string\\\" && /^([a-f0-9]{40}|none)$/.test(value);\\nif (typeof memoryPhase !== \\\"undefined\\\" && memoryPhase === \\\"push\\\") {\\n  // The save must replace exactly the notes.json this run started from; otherwise a newer edit would be lost.\\n  // In the save job, GITHUB_WORKSPACE is the memory branch checkout that this save is written on top of.\\n  const { execFileSync } = require(\\\"node:child_process\\\");\\n  const git = args => execFileSync(\\\"git\\\", [\\\"-C\\\", process.env.GITHUB_WORKSPACE ?? \\\"\\\", ...args],\\n    { encoding: \\\"utf8\\\", stdio: [\\\"ignore\\\", \\\"pipe\\\", \\\"ignore\\\"] }).trim();\\n  let replacedCommit;\\n  try {\\n    replacedCommit = git([\\\"rev-parse\\\", \\\"--verify\\\", \\\"FETCH_HEAD^{commit}\\\"]);\\n    const head = git([\\\"rev-parse\\\", \\\"--verify\\\", \\\"HEAD^{commit}\\\"]);\\n    if (head !== replacedCommit && git([\\\"rev-parse\\\", \\\"--verify\\\", \\\"HEAD~1^{commit}\\\"]) !== replacedCommit) {\\n      throw new Error(\\\"unexpected history\\\");\\n    }\\n  } catch {\\n    fail(\\\"cannot identify the memory version this save replaces; memory save blocked\\\");\\n  }\\n  let replaced = \\\"none\\\";\\n  try {\\n    replaced = git([\\\"rev-parse\\\", \\\"--verify\\\", \\\"--quiet\\\", replacedCommit + \\\":notes.json\\\"]);\\n  } catch {}\\n  const saved = JSON.parse(fs.readFileSync(path.join(memoryRoot, \\\"notes.json\\\"), \\\"utf8\\\"));\\n  if (!validBase(saved?.base_blob)) fail(\\\"base_blob is required when saving; memory save blocked\\\");\\n  if (saved.base_blob !== replaced) {\\n    fail(\\\"the memory branch changed during this run; memory save blocked so the newer version is not overwritten. \\\" +\\n      \\\"Check the branch, then run the workflow again\\\");\\n  }\\n  if (memorySourceJobResult !== \\\"success\\\") fail(\\\"agent execution did not succeed; memory save blocked\\\");\\n  const evidenceDir = \\\"/tmp/gh-aw/safe-outputs-items\\\";\\n  const evidencePath = path.join(evidenceDir, \\\"safe-output-outcomes.jsonl\\\");\\n  if (!fs.existsSync(evidencePath) || fs.existsSync(path.join(evidenceDir, \\\"safe-output-errors.json\\\"))) {\\n    fail(\\\"publication evidence is missing or reports a failure; memory save blocked\\\");\\n  }\\n  const outcomes = fs.readFileSync(evidencePath, \\\"utf8\\\").trim().split(\\\"\\\\n\\\").map(line => JSON.parse(line));\\n  const pending = JSON.parse(fs.readFileSync(path.join(memoryRoot, \\\"notes.json\\\"), \\\"utf8\\\")).publication;\\n  if (!Array.isArray(pending) || outcomes.some(item => ![\\\"success\\\", \\\"warning\\\"].includes(item.status) ||\\n      typeof item.type !== \\\"string\\\" || item.staged === true) ||\\n      pending.some(id => !outcomes.some(item => item.output_id === id)) ||\\n      outcomes.some(item => !pending.includes(item.output_id) &&\\n        !(item.type === \\\"noop\\\" && item.status === \\\"success\\\"))) {\\n    fail(\\\"publication did not complete successfully; memory save blocked\\\");\\n  }\\n}\\nconst notesPath = path.join(memoryRoot, \\\"notes.json\\\");\\nconst memoryEntries = fs.readdirSync(memoryRoot, { withFileTypes: true })\\n  .filter(entry => entry.name !== \\\".git\\\");\\nif (memoryEntries.length !== 1 || !memoryEntries[0].isFile() || memoryEntries[0].name !== \\\"notes.json\\\") {\\n  fail(`must be the only file in repo memory; found: ${memoryEntries.map(entry => entry.name).join(\\\", \\\") || \\\"(none)\\\"}`);\\n}\\nif (!fs.existsSync(notesPath)) fail(\\\"missing (create an initial notes.json that matches schema version 1)\\\");\\nconst data = JSON.parse(fs.readFileSync(notesPath, \\\"utf8\\\"));\\nconst isObject = value => value !== null && typeof value === \\\"object\\\" && !Array.isArray(value);\\nconst exactKeys = (value, keys) => isObject(value) && Object.keys(value).sort().join(\\\",\\\") === [...keys].sort().join(\\\",\\\");\\nconst validDate = value => typeof value === \\\"string\\\" && /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(value);\\nconst validText = (value, maximum) => typeof value === \\\"string\\\" && value.length > 0 && value.length <= maximum;\\nconst validAreaId = value => typeof value === \\\"string\\\" && /^[a-z0-9][a-z0-9-]{0,99}$/.test(value);\\nconst nullOr = (value, check) => value === null || check(value);\\nconst positive = value => Number.isInteger(value) && value > 0;\\nconst unique = (entries, key, label) => {\\n  const values = entries.map(key);\\n  if (new Set(values).size !== values.length) fail(`${label} must be unique`);\\n};\\n\\nconst keys = [\\\"version\\\", \\\"sdk\\\", \\\"spec\\\", \\\"findings\\\", \\\"approvals\\\", \\\"activity\\\"];\\nif (Object.hasOwn(data, \\\"areas\\\")) keys.push(\\\"areas\\\");\\nif (typeof memoryPhase !== \\\"undefined\\\" && memoryPhase === \\\"push\\\" && !Object.hasOwn(data, \\\"areas\\\")) {\\n  fail(\\\"areas are required after memory initialization\\\");\\n}\\nif (Object.hasOwn(data, \\\"publication\\\")) keys.push(\\\"publication\\\");\\nif (Object.hasOwn(data, \\\"base_blob\\\")) keys.push(\\\"base_blob\\\");\\nif (!exactKeys(data, keys)) fail(\\\"must contain exactly the supported schema version fields and optional areas/publication/base_blob\\\");\\nif (Object.hasOwn(data, \\\"base_blob\\\") && !validBase(data.base_blob)) fail(\\\"base_blob must be a Git blob ID or none\\\");\\nif (Object.hasOwn(data, \\\"publication\\\") && (!Array.isArray(data.publication) ||\\n    data.publication.length > 40 || data.publication.some(id => typeof id !== \\\"string\\\" ||\\n      id.length !== 15 || !/^so_[A-Za-z0-9_-]{12}$/.test(id)) ||\\n    new Set(data.publication).size !== data.publication.length)) {\\n  fail(\\\"publication must contain at most 40 distinct safe-output IDs\\\");\\n}\\nif (data.version !== 1) fail(\\\"version must be 1\\\");\\nif (!exactKeys(data.sdk, [\\\"v9_seen\\\", \\\"checked_at\\\"])) fail(\\\"sdk must contain exactly v9_seen and checked_at\\\");\\nif (!nullOr(data.sdk.v9_seen, v => validText(v, 100))) fail(\\\"sdk.v9_seen must be null or a version\\\");\\nif (!nullOr(data.sdk.checked_at, validDate)) fail(\\\"sdk.checked_at must be null or YYYY-MM-DD\\\");\\nif (!exactKeys(data.spec, [\\\"sha256\\\", \\\"checked_at\\\"])) fail(\\\"spec must contain exactly sha256 and checked_at\\\");\\nif (!nullOr(data.spec.sha256, v => /^[a-f0-9]{64}$/.test(v))) fail(\\\"spec.sha256 must be null or a SHA-256\\\");\\nif (!nullOr(data.spec.checked_at, validDate)) fail(\\\"spec.checked_at must be null or YYYY-MM-DD\\\");\\n\\nconst kinds = new Set([\\\"new-resource\\\", \\\"new-operation\\\", \\\"new-field\\\", \\\"sdk-v9\\\"]);\\nconst states = new Set([\\\"awaiting-maintainer\\\", \\\"approved\\\", \\\"pr-open\\\", \\\"merged\\\", \\\"closed\\\", \\\"blocked\\\"]);\\nif (!Array.isArray(data.findings) || data.findings.length > 150) fail(\\\"findings must be an array of at most 150 entries\\\");\\nfor (const [index, entry] of data.findings.entries()) {\\n  if (!exactKeys(entry, [\\\"key\\\", \\\"issue\\\", \\\"priority\\\", \\\"kind\\\", \\\"state\\\", \\\"pr\\\", \\\"updated_at\\\"])) fail(`invalid findings entry at index ${index}`);\\n  if (!validText(entry.key, 120)) fail(`invalid finding key at index ${index}`);\\n  if (!positive(entry.issue)) fail(`invalid finding issue at index ${index}`);\\n  if (![\\\"P1\\\", \\\"P2\\\"].includes(entry.priority)) fail(`invalid finding priority at index ${index}`);\\n  if (!kinds.has(entry.kind)) fail(`invalid finding kind at index ${index}`);\\n  if (!states.has(entry.state)) fail(`invalid finding state at index ${index}`);\\n  if (!nullOr(entry.pr, positive)) fail(`invalid finding PR at index ${index}`);\\n  if (!validDate(entry.updated_at)) fail(`invalid finding date at index ${index}`);\\n}\\nunique(data.findings, entry => entry.issue, \\\"finding issue numbers\\\");\\n\\nif (!Array.isArray(data.approvals) || data.approvals.length > 100) fail(\\\"approvals must be an array of at most 100 entries\\\");\\nfor (const [index, entry] of data.approvals.entries()) {\\n  if (!exactKeys(entry, [\\\"issue\\\", \\\"comment_id\\\", \\\"used_at\\\"])) fail(`invalid approvals entry at index ${index}`);\\n  if (!positive(entry.issue) || !positive(entry.comment_id)) fail(`invalid approval numbers at index ${index}`);\\n  if (!validDate(entry.used_at)) fail(`invalid approval date at index ${index}`);\\n}\\nunique(data.approvals, entry => entry.comment_id, \\\"approval comment IDs\\\");\\n\\nif (!exactKeys(data.activity, [\\\"issue\\\", \\\"month\\\"])) fail(\\\"activity must contain exactly issue and month\\\");\\nif (!nullOr(data.activity.issue, positive)) fail(\\\"activity.issue must be null or an issue number\\\");\\nif (!nullOr(data.activity.month, v => /^[0-9]{4}-[0-9]{2}$/.test(v))) fail(\\\"activity.month must be null or YYYY-MM\\\");\\nif ((data.activity.issue === null) !== (data.activity.month === null)) {\\n  fail(\\\"activity issue and month must both be null or both identify a confirmed issue\\\");\\n}\\nif (Object.hasOwn(data, \\\"areas\\\")) {\\nconst areaKeys = [\\\"next_area\\\", \\\"retry_area\\\", \\\"history\\\", \\\"unfinished\\\", \\\"spec_operations\\\"];\\nif (Object.hasOwn(data.areas ?? {}, \\\"run_result\\\")) areaKeys.push(\\\"run_result\\\");\\nif (!exactKeys(data.areas, areaKeys)) {\\n  fail(\\\"areas must contain exactly next_area, retry_area, history, unfinished, spec_operations, and optional run_result\\\");\\n}\\nif (Object.hasOwn(data.areas, \\\"run_result\\\") && !nullOr(data.areas.run_result, value =>\\n    exactKeys(value, [\\\"area\\\", \\\"result\\\"]) && validAreaId(value.area) &&\\n    [\\\"complete\\\", \\\"incomplete\\\"].includes(value.result))) {\\n  fail(\\\"areas.run_result must be null or exactly { area, result } with result complete or incomplete\\\");\\n}\\nif (!validAreaId(data.areas.next_area)) fail(\\\"areas.next_area must be a lowercase area ID\\\");\\nif (!nullOr(data.areas.retry_area, validAreaId)) fail(\\\"areas.retry_area must be null or a lowercase area ID\\\");\\nif (data.areas.retry_area !== null && data.areas.retry_area !== data.areas.next_area) {\\n  fail(\\\"areas.retry_area must equal areas.next_area\\\");\\n}\\nif (!isObject(data.areas.history) || Object.keys(data.areas.history).length > 100) {\\n  fail(\\\"areas.history must be an object with at most 100 area entries\\\");\\n}\\nfor (const [area, visit] of Object.entries(data.areas.history)) {\\n  if (!validAreaId(area) ||\\n      !exactKeys(visit, [\\\"last_visit\\\", \\\"result\\\", \\\"incomplete_visits\\\"]) ||\\n      !validDate(visit.last_visit) || ![\\\"complete\\\", \\\"incomplete\\\"].includes(visit.result) ||\\n      !Number.isInteger(visit.incomplete_visits) || visit.incomplete_visits < 0 ||\\n      visit.incomplete_visits > 100 ||\\n      (visit.result === \\\"complete\\\" && visit.incomplete_visits !== 0) ||\\n      (visit.result === \\\"incomplete\\\" && visit.incomplete_visits < 1)) {\\n    fail(`invalid area history entry for ${area}`);\\n  }\\n}\\nif (!Array.isArray(data.areas.unfinished) || data.areas.unfinished.length > 100) {\\n  fail(\\\"areas.unfinished must be an array of at most 100 items\\\");\\n}\\nfor (const [index, item] of data.areas.unfinished.entries()) {\\n  if (!exactKeys(item, [\\\"id\\\", \\\"area\\\", \\\"summary\\\", \\\"next_action\\\", \\\"noticed_at\\\", \\\"source_operation\\\"]) ||\\n      !/^[a-z0-9][a-z0-9-]{0,79}$/.test(item.id) || !validAreaId(item.area) ||\\n      !validText(item.summary, 500) || !validText(item.next_action, 500) ||\\n      !validDate(item.noticed_at) ||\\n      !nullOr(item.source_operation, v => validText(v, 300))) {\\n    fail(`invalid unfinished area item at index ${index}`);\\n  }\\n}\\nunique(data.areas.unfinished, item => item.id, \\\"unfinished area item IDs\\\");\\nif (!(data.areas.spec_operations === null || (Array.isArray(data.areas.spec_operations) &&\\n    data.areas.spec_operations.length <= 2000 &&\\n    data.areas.spec_operations.every(value => validText(value, 300)) &&\\n    new Set(data.areas.spec_operations).size === data.areas.spec_operations.length))) {\\n  fail(\\\"areas.spec_operations must be null or a unique array of at most 2000 operation IDs\\\");\\n}\\n}\\nconsole.log(\\\"maintainer-agent notes.json conforms to schema\\\");\\n\",\"script_required\":true,\"timeout\":60}}]},\"remove_labels\":{\"allowed\":[\"agent:snoozed\",\"agent:awaiting-maintainer\"],\"max\":4,\"target\":\"*\"},\"report_incomplete\":{},\"report_missing_data\":{},\"report_missing_tool\":{},\"update_issue\":{\"allow_body\":true,\"max\":3,\"max_issue_artifact_size\":1048576,\"max_issue_artifacts\":10,\"required_title_prefix\":\"[maintainer-agent] \",\"target\":\"*\"},\"update_pull_request\":{\"allow_body\":true,\"allow_title\":true,\"max\":1,\"required_title_prefix\":\"[maintainer-agent] \",\"target\":\"*\",\"update_branch\":false,\"update_branch_stacks\":true}}"
         with:
           script: |
             const path = require('path');
@@ -1243,9 +1171,7 @@ jobs:
                 "close_issue": " CONSTRAINTS: Maximum 1 issue(s) can be closed. Target: *. Only issues with title prefix \"[maintainer-agent] \" can be closed.",
                 "create_issue": " CONSTRAINTS: Maximum 4 issue(s) can be created. Title will be prefixed with \"[maintainer-agent] \". Labels [\"maintainer-agent\"] will be automatically added. Only these labels are allowed: [\"agent:finding\" \"agent:awaiting-maintainer\" \"agent:activity\" \"agent:new-feature\" \"agent:sdk-v9-migration\" \"new-resource\" \"new-operation\" \"new-field\" \"sdk-v9\"]. Maximum 10 artifact(s) can be attached per issue. Maximum artifact body size: 1048576 UTF-8 bytes.",
                 "create_pull_request": " CONSTRAINTS: Maximum 1 pull request(s) can be created. Title will be prefixed with \"[maintainer-agent] \". Labels [\"maintainer-agent\"] will be automatically added. PRs will be created as drafts.",
-                "push_to_pull_request_branch": " CONSTRAINTS: Maximum 1 push(es) can be made. The target pull request title must start with \"[maintainer-agent] \".",
                 "remove_labels": " CONSTRAINTS: Maximum 4 label(s) can be removed. Only these labels can be removed: [agent:snoozed agent:awaiting-maintainer]. Target: *.",
-                "reply_to_pull_request_review_comment": " CONSTRAINTS: Maximum 30 reply/replies can be created.",
                 "update_issue": " CONSTRAINTS: Maximum 3 issue(s) can be updated. Maximum 10 artifact(s) can be attached per issue. Maximum artifact body size: 1048576 UTF-8 bytes. Target: *. The target issue title must start with \"[maintainer-agent] \".",
                 "update_pull_request": " CONSTRAINTS: Maximum 1 pull request(s) can be updated. Target: *. Only PRs with title prefix \"[maintainer-agent] \" can be updated."
               },
@@ -1492,29 +1418,6 @@ jobs:
                   }
                 }
               },
-              "push_to_pull_request_branch": {
-                "defaultMax": 1,
-                "fields": {
-                  "branch": {
-                    "type": "string",
-                    "sanitize": true,
-                    "maxLength": 256
-                  },
-                  "message": {
-                    "required": true,
-                    "type": "string",
-                    "sanitize": true,
-                    "maxLength": 65000
-                  },
-                  "pull_request_number": {
-                    "issueOrPRNumber": true
-                  },
-                  "repo": {
-                    "type": "string",
-                    "maxLength": 256
-                  }
-                }
-              },
               "remove_labels": {
                 "defaultMax": 5,
                 "fields": {
@@ -1524,28 +1427,6 @@ jobs:
                   "labels": {
                     "required": true,
                     "type": "array"
-                  },
-                  "repo": {
-                    "type": "string",
-                    "maxLength": 256
-                  }
-                }
-              },
-              "reply_to_pull_request_review_comment": {
-                "defaultMax": 10,
-                "fields": {
-                  "body": {
-                    "required": true,
-                    "type": "string",
-                    "sanitize": true,
-                    "maxLength": 65000
-                  },
-                  "comment_id": {
-                    "required": true,
-                    "positiveInteger": true
-                  },
-                  "pull_request_number": {
-                    "optionalPositiveInteger": true
                   },
                   "repo": {
                     "type": "string",
@@ -2542,7 +2423,6 @@ jobs:
       - push_repo_memory
       - reconcile-snoozes
       - safe_outputs
-      - validate-pr-command
     if: >
       always() && (needs.agent.result != 'skipped' || needs.activation.result == 'failure' || needs.activation.outputs.lockdown_check_failed == 'true' ||
       needs.activation.outputs.oauth_token_check_failed == 'true' || needs.activation.outputs.stale_lock_file_failed == 'true' ||
@@ -2561,9 +2441,9 @@ jobs:
       cancel-in-progress: false
       queue: max
     env:
-      GH_AW_JOB_DISPLAY_NAMES: "{\"activation\":\"activation\",\"agent\":\"agent\",\"claim-approval\":\"claim-approval\",\"command-preflight\":\"command-preflight\",\"conclusion\":\"conclusion\",\"detection\":\"detection\",\"finish-approval\":\"finish-approval\",\"migrate-memory\":\"migrate-memory\",\"pre_activation\":\"pre_activation\",\"push_repo_memory\":\"push_repo_memory\",\"reconcile-snoozes\":\"reconcile-snoozes\",\"safe_outputs\":\"safe_outputs\",\"validate-pr-command\":\"validate-pr-command\"}"
-      GH_AW_JOB_RESULTS: "{\"activation\":{\"result\":\"${{ needs.activation.result }}\"},\"agent\":{\"result\":\"${{ needs.agent.result }}\"},\"claim-approval\":{\"result\":\"${{ needs.claim-approval.result }}\"},\"command-preflight\":{\"result\":\"${{ needs.command-preflight.result }}\"},\"detection\":{\"result\":\"${{ needs.detection.result }}\"},\"finish-approval\":{\"result\":\"${{ needs.finish-approval.result }}\"},\"migrate-memory\":{\"result\":\"${{ needs.migrate-memory.result }}\"},\"push_repo_memory\":{\"result\":\"${{ needs.push_repo_memory.result }}\"},\"reconcile-snoozes\":{\"result\":\"${{ needs.reconcile-snoozes.result }}\"},\"safe_outputs\":{\"result\":\"${{ needs.safe_outputs.result }}\"},\"validate-pr-command\":{\"result\":\"${{ needs.validate-pr-command.result }}\"}}"
-      GH_AW_JOB_TIMING_ELIGIBLE: "{\"activation\":true,\"agent\":true,\"claim-approval\":true,\"command-preflight\":true,\"conclusion\":true,\"detection\":true,\"finish-approval\":true,\"migrate-memory\":true,\"pre_activation\":true,\"push_repo_memory\":true,\"reconcile-snoozes\":true,\"safe_outputs\":true,\"validate-pr-command\":true}"
+      GH_AW_JOB_DISPLAY_NAMES: "{\"activation\":\"activation\",\"agent\":\"agent\",\"claim-approval\":\"claim-approval\",\"command-preflight\":\"command-preflight\",\"conclusion\":\"conclusion\",\"detection\":\"detection\",\"finish-approval\":\"finish-approval\",\"migrate-memory\":\"migrate-memory\",\"pre_activation\":\"pre_activation\",\"push_repo_memory\":\"push_repo_memory\",\"reconcile-snoozes\":\"reconcile-snoozes\",\"safe_outputs\":\"safe_outputs\"}"
+      GH_AW_JOB_RESULTS: "{\"activation\":{\"result\":\"${{ needs.activation.result }}\"},\"agent\":{\"result\":\"${{ needs.agent.result }}\"},\"claim-approval\":{\"result\":\"${{ needs.claim-approval.result }}\"},\"command-preflight\":{\"result\":\"${{ needs.command-preflight.result }}\"},\"detection\":{\"result\":\"${{ needs.detection.result }}\"},\"finish-approval\":{\"result\":\"${{ needs.finish-approval.result }}\"},\"migrate-memory\":{\"result\":\"${{ needs.migrate-memory.result }}\"},\"push_repo_memory\":{\"result\":\"${{ needs.push_repo_memory.result }}\"},\"reconcile-snoozes\":{\"result\":\"${{ needs.reconcile-snoozes.result }}\"},\"safe_outputs\":{\"result\":\"${{ needs.safe_outputs.result }}\"}}"
+      GH_AW_JOB_TIMING_ELIGIBLE: "{\"activation\":true,\"agent\":true,\"claim-approval\":true,\"command-preflight\":true,\"conclusion\":true,\"detection\":true,\"finish-approval\":true,\"migrate-memory\":true,\"pre_activation\":true,\"push_repo_memory\":true,\"reconcile-snoozes\":true,\"safe_outputs\":true}"
       GH_AW_MEMORY_SAVE_RESULTS: "{\"default\":{\"branch\":${{ toJSON(needs.push_repo_memory.outputs.save_branch_default) }},\"commit\":${{ toJSON(needs.push_repo_memory.outputs.save_commit_default) }},\"jobResult\":\"${{ needs.push_repo_memory.result }}\",\"outcome\":\"${{ needs.push_repo_memory.outputs.save_outcome_default }}\",\"status\":\"${{ needs.push_repo_memory.outputs.save_status_default }}\"}}"
       GH_AW_RUNTIME_FEATURES: ${{ vars.GH_AW_RUNTIME_FEATURES }}
     outputs:
@@ -3466,7 +3346,7 @@ jobs:
 
   pre_activation:
     name: pre_activation
-    if: "(github.event_name != 'issue_comment' || contains(fromJSON('[\"OWNER\",\"MEMBER\",\"COLLABORATOR\"]'), github.event.comment.author_association)) && ((github.event_name != 'issue_comment' ||\n    (github.event.comment.user.type == 'User' &&\n     format('{0}', github.event.comment.user.id) != vars.MAINTAINER_AGENT_PUBLISHER_ID &&\n     (github.event.issue.pull_request != null && github.event.action == 'created' && github.event.comment.body == '/maintainer-agent fix' ||\n      github.event.issue.pull_request == null &&\n      (github.event.comment.body != '/maintainer-agent approve' || github.run_attempt == '1') &&\n      !(github.event.comment.body == '/maintainer-agent discuss' ||\n                                                  startsWith(github.event.comment.body, '/maintainer-agent discuss '))))) && ((github.event_name == 'issue_comment') && (github.event_name == 'issue_comment' && (startsWith(github.event.comment.body, '/maintainer-agent ') || startsWith(github.event.comment.body, '/maintainer-agent\n') || startsWith(github.event.comment.body, '/maintainer-agent\r') || github.event.comment.body == '/maintainer-agent') && github.event.issue.pull_request == null || github.event_name == 'issue_comment' && (startsWith(github.event.comment.body, '/maintainer-agent ') || startsWith(github.event.comment.body, '/maintainer-agent\n') || startsWith(github.event.comment.body, '/maintainer-agent\r') || github.event.comment.body == '/maintainer-agent') && github.event.issue.pull_request != null) || !(github.event_name == 'issue_comment')))"
+    if: "(github.event_name != 'issue_comment' || contains(fromJSON('[\"OWNER\",\"MEMBER\",\"COLLABORATOR\"]'), github.event.comment.author_association)) && ((github.event_name != 'issue_comment' ||\n    (github.event.comment.user.type == 'User' &&\n     format('{0}', github.event.comment.user.id) != vars.MAINTAINER_AGENT_PUBLISHER_ID &&\n     (github.event.issue.pull_request == null &&\n      (github.event.comment.body != '/maintainer-agent approve' || github.run_attempt == '1') &&\n      !(github.event.comment.body == '/maintainer-agent discuss' ||\n                                                  startsWith(github.event.comment.body, '/maintainer-agent discuss '))))) && ((github.event_name == 'issue_comment') && (github.event_name == 'issue_comment' && (startsWith(github.event.comment.body, '/maintainer-agent ') || startsWith(github.event.comment.body, '/maintainer-agent\n') || startsWith(github.event.comment.body, '/maintainer-agent\r') || github.event.comment.body == '/maintainer-agent') && github.event.issue.pull_request == null) || !(github.event_name == 'issue_comment')))"
     runs-on: ubuntu-slim
     env:
       GH_AW_RUNTIME_FEATURES: ${{ vars.GH_AW_RUNTIME_FEATURES }}
@@ -3719,8 +3599,6 @@ jobs:
       process_safe_outputs_items_warnings: ${{ steps.process_safe_outputs.outputs.items_warnings }}
       process_safe_outputs_processed_count: ${{ steps.process_safe_outputs.outputs.processed_count }}
       process_safe_outputs_status: ${{ steps.process_safe_outputs.outputs.status }}
-      push_commit_sha: ${{ steps.process_safe_outputs.outputs.push_commit_sha }}
-      push_commit_url: ${{ steps.process_safe_outputs.outputs.push_commit_url }}
     steps:
       - name: Setup Scripts
         id: setup
@@ -3763,14 +3641,14 @@ jobs:
           name: agent
           path: /tmp/gh-aw/
       - name: Checkout repository (gh-aw default)
-        if: (!cancelled()) && needs.agent.result != 'skipped' && contains(needs.agent.outputs.output_types, 'create_pull_request') || (!cancelled()) && needs.agent.result != 'skipped' && contains(needs.agent.outputs.output_types, 'push_to_pull_request_branch')
+        if: (!cancelled()) && needs.agent.result != 'skipped' && contains(needs.agent.outputs.output_types, 'create_pull_request')
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: true
           fetch-depth: 0
           token: ${{ secrets.GH_AW_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
       - name: Fetch additional refs
-        if: (!cancelled()) && needs.agent.result != 'skipped' && contains(needs.agent.outputs.output_types, 'create_pull_request') || (!cancelled()) && needs.agent.result != 'skipped' && contains(needs.agent.outputs.output_types, 'push_to_pull_request_branch')
+        if: (!cancelled()) && needs.agent.result != 'skipped' && contains(needs.agent.outputs.output_types, 'create_pull_request')
         env:
           GH_AW_FETCH_TOKEN: ${{ secrets.GH_AW_GITHUB_MCP_SERVER_TOKEN || secrets.GH_AW_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
@@ -3797,7 +3675,7 @@ jobs:
             fi
           done
       - name: Configure Git credentials
-        if: (!cancelled()) && needs.agent.result != 'skipped' && contains(needs.agent.outputs.output_types, 'create_pull_request') || (!cancelled()) && needs.agent.result != 'skipped' && contains(needs.agent.outputs.output_types, 'push_to_pull_request_branch')
+        if: (!cancelled()) && needs.agent.result != 'skipped' && contains(needs.agent.outputs.output_types, 'create_pull_request')
         env:
           GH_AW_GIT_REPOSITORY: ${{ github.repository }}
           GITHUB_SERVER_URL: ${{ github.server_url }}
@@ -3825,12 +3703,6 @@ jobs:
           name: repo-memory-default
           path: /tmp/gh-aw/maintainer-area-validation/memory
         continue-on-error: true
-      - name: Download trusted fix context for write validation
-        if: github.event_name == 'issue_comment' && github.event.issue.pull_request != null && github.event.comment.body == '/maintainer-agent fix'
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: maintainer-fix-context
-          path: /tmp/gh-aw/maintainer-fix-validation
       - name: Check out trusted write policy
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -3904,7 +3776,6 @@ jobs:
           DETECTION_CONCLUSION: ${{ needs.detection.outputs.detection_conclusion }}
           DETECTION_RAN: ${{ needs.detection.outputs.run_detection }}
           DETECTION_SUCCESS: ${{ needs.detection.outputs.detection_success }}
-          FIX_CONTEXT_FILE: ${{ github.event_name == 'issue_comment' && github.event.issue.pull_request != null && github.event.comment.body == '/maintainer-agent fix' && '/tmp/gh-aw/maintainer-fix-validation/fix.json' || '' }}
           OUTPUT_TYPES: ${{ needs.agent.outputs.output_types }}
           PUBLISHER_ID: ${{ vars.MAINTAINER_AGENT_PUBLISHER_ID }}
         with:
@@ -3931,7 +3802,7 @@ jobs:
           path: /tmp/gh-aw/maintainer-area-validation/memory/notes.json
           retention-days: ${{ vars.GH_AW_DEFAULT_ARTIFACT_RETENTION_DAYS || '0' }}
       - name: Restrict Git fallback to read-only credentials
-        if: ${{ contains(needs.agent.outputs.output_types, 'create_pull_request') || contains(needs.agent.outputs.output_types, 'push_to_pull_request_branch') }}
+        if: ${{ contains(needs.agent.outputs.output_types, 'create_pull_request') }}
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
@@ -3983,17 +3854,6 @@ jobs:
           github-api-url: ${{ github.api_url }}
           permission-contents: write
           permission-pull-requests: write
-      - name: Generate GitHub App token (reply-to-pull-request-review-comment)
-        id: reply-to-pull-request-review-comment-app-token
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
-        with:
-          client-id: ${{ vars.MAINTAINER_AGENT_APP_ID }}
-          private-key: ${{ secrets.MAINTAINER_AGENT_APP_PRIVATE_KEY }}
-          skip-token-revoke: false
-          owner: ${{ github.repository_owner }}
-          repositories: ${{ github.event.repository.name }}
-          github-api-url: ${{ github.api_url }}
-          permission-pull-requests: write
       - name: Generate GitHub App token (add-labels)
         id: add-labels-app-token
         uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
@@ -4040,18 +3900,6 @@ jobs:
           repositories: ${{ github.event.repository.name }}
           github-api-url: ${{ github.api_url }}
           permission-pull-requests: write
-      - name: Generate GitHub App token (push-to-pull-request-branch)
-        id: push-to-pull-request-branch-app-token
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
-        with:
-          client-id: ${{ vars.MAINTAINER_AGENT_APP_ID }}
-          private-key: ${{ secrets.MAINTAINER_AGENT_APP_PRIVATE_KEY }}
-          skip-token-revoke: false
-          owner: ${{ github.repository_owner }}
-          repositories: ${{ github.event.repository.name }}
-          github-api-url: ${{ github.api_url }}
-          permission-contents: write
-          permission-pull-requests: read
       - name: Process Safe Outputs
         id: process_safe_outputs
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
@@ -4063,7 +3911,7 @@ jobs:
           GH_AW_ALLOWED_DOMAINS: "*.githubusercontent.com,archive.ubuntu.com,azure.archive.ubuntu.com,codeload.github.com,crl.geotrust.com,crl.globalsign.com,crl.identrust.com,crl.sectigo.com,crl.thawte.com,crl.usertrust.com,crl.verisign.com,crl3.digicert.com,crl4.digicert.com,crls.ssl.com,docs.github.com,github-cloud.githubusercontent.com,github-cloud.s3.amazonaws.com,github.blog,github.com,github.githubassets.com,go.dev,golang.org,goproxy.io,json-schema.org,json.schemastore.org,keyserver.ubuntu.com,lfs.github.com,objects.githubusercontent.com,ocsp.digicert.com,ocsp.geotrust.com,ocsp.globalsign.com,ocsp.identrust.com,ocsp.sectigo.com,ocsp.ssl.com,ocsp.thawte.com,ocsp.usertrust.com,ocsp.verisign.com,patch-diff.githubusercontent.com,patchdiff.githubusercontent.com,pkg.go.dev,proxy.golang.org,raw.githubusercontent.com,s.symcb.com,s.symcd.com,security.ubuntu.com,storage.googleapis.com,sum.golang.org,ts-crl.ws.symantec.com,ts-ocsp.ws.symantec.com"
           GITHUB_SERVER_URL: ${{ github.server_url }}
           GITHUB_API_URL: ${{ github.api_url }}
-          GH_AW_SAFE_OUTPUTS_HANDLER_CONFIG: "{\"add_comment\":{\"github-token\":\"${{ steps.add-comment-app-token.outputs.token }}\",\"max\":5,\"target\":\"*\"},\"add_labels\":{\"allowed\":[\"agent:blocked\",\"agent:snoozed\",\"agent:awaiting-maintainer\"],\"github-token\":\"${{ steps.add-labels-app-token.outputs.token }}\",\"max\":4,\"target\":\"*\"},\"close_issue\":{\"github-token\":\"${{ steps.close-issue-app-token.outputs.token }}\",\"max\":1,\"required_title_prefix\":\"[maintainer-agent] \",\"target\":\"*\"},\"create_issue\":{\"allowed_labels\":[\"agent:finding\",\"agent:awaiting-maintainer\",\"agent:activity\",\"agent:new-feature\",\"agent:sdk-v9-migration\",\"new-resource\",\"new-operation\",\"new-field\",\"sdk-v9\"],\"github-token\":\"${{ steps.create-issue-app-token.outputs.token }}\",\"labels\":[\"maintainer-agent\"],\"max\":4,\"max_issue_artifact_size\":1048576,\"max_issue_artifacts\":10,\"title_prefix\":\"[maintainer-agent] \"},\"create_pull_request\":{\"draft\":true,\"fallback_as_issue\":false,\"github-token\":\"${{ steps.create-pull-request-app-token.outputs.token }}\",\"labels\":[\"maintainer-agent\"],\"max\":1,\"max_patch_files\":100,\"max_patch_size\":4096,\"preserve_branch_name\":true,\"protect_top_level_dot_folders\":true,\"protected_files\":[\"package.json\",\"bun.lockb\",\"bunfig.toml\",\"deno.json\",\"deno.jsonc\",\"deno.lock\",\"global.json\",\"NuGet.Config\",\"Directory.Packages.props\",\"mix.exs\",\"mix.lock\",\"go.mod\",\"go.sum\",\"stack.yaml\",\"stack.yaml.lock\",\"pom.xml\",\"build.gradle\",\"build.gradle.kts\",\"settings.gradle\",\"settings.gradle.kts\",\"gradle.properties\",\"package-lock.json\",\"yarn.lock\",\"pnpm-lock.yaml\",\"npm-shrinkwrap.json\",\"requirements.txt\",\"Pipfile\",\"Pipfile.lock\",\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"Gemfile\",\"Gemfile.lock\",\"uv.lock\",\"CODEOWNERS\",\"DESIGN.md\",\"README.md\",\"CONTRIBUTING.md\",\"SECURITY.md\",\"CODE_OF_CONDUCT.md\",\"AGENTS.md\"],\"protected_files_policy\":\"request-review\",\"title_prefix\":\"[maintainer-agent] \"},\"create_report_incomplete_issue\":{},\"noop\":{\"max\":2,\"report-as-issue\":\"false\"},\"push_to_pull_request_branch\":{\"fallback_as_pull_request\":false,\"github-token\":\"${{ steps.push-to-pull-request-branch-app-token.outputs.token }}\",\"if_no_changes\":\"warn\",\"max\":1,\"max_patch_size\":4096,\"protect_top_level_dot_folders\":true,\"protected_files\":[\"package.json\",\"bun.lockb\",\"bunfig.toml\",\"deno.json\",\"deno.jsonc\",\"deno.lock\",\"global.json\",\"NuGet.Config\",\"Directory.Packages.props\",\"mix.exs\",\"mix.lock\",\"go.mod\",\"go.sum\",\"stack.yaml\",\"stack.yaml.lock\",\"pom.xml\",\"build.gradle\",\"build.gradle.kts\",\"settings.gradle\",\"settings.gradle.kts\",\"gradle.properties\",\"package-lock.json\",\"yarn.lock\",\"pnpm-lock.yaml\",\"npm-shrinkwrap.json\",\"requirements.txt\",\"Pipfile\",\"Pipfile.lock\",\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"Gemfile\",\"Gemfile.lock\",\"uv.lock\",\"CODEOWNERS\",\"DESIGN.md\",\"README.md\",\"CONTRIBUTING.md\",\"SECURITY.md\",\"CODE_OF_CONDUCT.md\",\"AGENTS.md\"],\"protected_files_policy\":\"request-review\",\"target\":\"*\",\"title_prefix\":\"[maintainer-agent] \"},\"remove_labels\":{\"allowed\":[\"agent:snoozed\",\"agent:awaiting-maintainer\"],\"github-token\":\"${{ steps.remove-labels-app-token.outputs.token }}\",\"max\":4,\"target\":\"*\"},\"reply_to_pull_request_review_comment\":{\"github-token\":\"${{ steps.reply-to-pull-request-review-comment-app-token.outputs.token }}\",\"max\":30,\"target\":\"*\"},\"report_incomplete\":{},\"report_missing_data\":{},\"report_missing_tool\":{},\"update_issue\":{\"allow_body\":true,\"github-token\":\"${{ steps.update-issue-app-token.outputs.token }}\",\"max\":3,\"max_issue_artifact_size\":1048576,\"max_issue_artifacts\":10,\"required_title_prefix\":\"[maintainer-agent] \",\"target\":\"*\"},\"update_pull_request\":{\"allow_body\":true,\"allow_title\":true,\"github-token\":\"${{ steps.update-pull-request-app-token.outputs.token }}\",\"max\":1,\"required_title_prefix\":\"[maintainer-agent] \",\"target\":\"*\",\"update_branch\":false,\"update_branch_stacks\":true}}"
+          GH_AW_SAFE_OUTPUTS_HANDLER_CONFIG: "{\"add_comment\":{\"github-token\":\"${{ steps.add-comment-app-token.outputs.token }}\",\"max\":5,\"target\":\"*\"},\"add_labels\":{\"allowed\":[\"agent:blocked\",\"agent:snoozed\",\"agent:awaiting-maintainer\"],\"github-token\":\"${{ steps.add-labels-app-token.outputs.token }}\",\"max\":4,\"target\":\"*\"},\"close_issue\":{\"github-token\":\"${{ steps.close-issue-app-token.outputs.token }}\",\"max\":1,\"required_title_prefix\":\"[maintainer-agent] \",\"target\":\"*\"},\"create_issue\":{\"allowed_labels\":[\"agent:finding\",\"agent:awaiting-maintainer\",\"agent:activity\",\"agent:new-feature\",\"agent:sdk-v9-migration\",\"new-resource\",\"new-operation\",\"new-field\",\"sdk-v9\"],\"github-token\":\"${{ steps.create-issue-app-token.outputs.token }}\",\"labels\":[\"maintainer-agent\"],\"max\":4,\"max_issue_artifact_size\":1048576,\"max_issue_artifacts\":10,\"title_prefix\":\"[maintainer-agent] \"},\"create_pull_request\":{\"draft\":true,\"fallback_as_issue\":false,\"github-token\":\"${{ steps.create-pull-request-app-token.outputs.token }}\",\"labels\":[\"maintainer-agent\"],\"max\":1,\"max_patch_files\":100,\"max_patch_size\":4096,\"preserve_branch_name\":true,\"protect_top_level_dot_folders\":true,\"protected_files\":[\"package.json\",\"bun.lockb\",\"bunfig.toml\",\"deno.json\",\"deno.jsonc\",\"deno.lock\",\"global.json\",\"NuGet.Config\",\"Directory.Packages.props\",\"mix.exs\",\"mix.lock\",\"go.mod\",\"go.sum\",\"stack.yaml\",\"stack.yaml.lock\",\"pom.xml\",\"build.gradle\",\"build.gradle.kts\",\"settings.gradle\",\"settings.gradle.kts\",\"gradle.properties\",\"package-lock.json\",\"yarn.lock\",\"pnpm-lock.yaml\",\"npm-shrinkwrap.json\",\"requirements.txt\",\"Pipfile\",\"Pipfile.lock\",\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"Gemfile\",\"Gemfile.lock\",\"uv.lock\",\"CODEOWNERS\",\"DESIGN.md\",\"README.md\",\"CONTRIBUTING.md\",\"SECURITY.md\",\"CODE_OF_CONDUCT.md\",\"AGENTS.md\"],\"protected_files_policy\":\"request-review\",\"title_prefix\":\"[maintainer-agent] \"},\"create_report_incomplete_issue\":{},\"noop\":{\"max\":2,\"report-as-issue\":\"false\"},\"remove_labels\":{\"allowed\":[\"agent:snoozed\",\"agent:awaiting-maintainer\"],\"github-token\":\"${{ steps.remove-labels-app-token.outputs.token }}\",\"max\":4,\"target\":\"*\"},\"report_incomplete\":{},\"report_missing_data\":{},\"report_missing_tool\":{},\"update_issue\":{\"allow_body\":true,\"github-token\":\"${{ steps.update-issue-app-token.outputs.token }}\",\"max\":3,\"max_issue_artifact_size\":1048576,\"max_issue_artifacts\":10,\"required_title_prefix\":\"[maintainer-agent] \",\"target\":\"*\"},\"update_pull_request\":{\"allow_body\":true,\"allow_title\":true,\"github-token\":\"${{ steps.update-pull-request-app-token.outputs.token }}\",\"max\":1,\"required_title_prefix\":\"[maintainer-agent] \",\"target\":\"*\",\"update_branch\":false,\"update_branch_stacks\":true}}"
           GH_AW_CI_TRIGGER_TOKEN: ${{ secrets.GH_AW_CI_TRIGGER_TOKEN }}
           GH_AW_GITHUB_TOKEN_SOURCE: ${{ secrets.GH_AW_GITHUB_TOKEN != '' && 'pat' || 'github_actions' }}
         with:
@@ -4087,108 +3935,3 @@ jobs:
             /tmp/gh-aw/safe-output-errors.json
           if-no-files-found: ignore
           retention-days: ${{ vars.GH_AW_DEFAULT_ARTIFACT_RETENTION_DAYS || '0' }}
-
-  validate-pr-command:
-    name: validate-pr-command
-    needs: activation
-    runs-on: ubuntu-latest
-    # Permissions for the validate-pr-command job (workflow permissions default to none).
-    permissions:
-      checks: read # Read check runs for workflow context.
-      contents: read
-      issues: read # Read issues and comments for workflow context.
-      pull-requests: read # Read pull requests and review comments for workflow context.
-    timeout-minutes: 2
-    outputs:
-      head-sha: "${{ steps.verify-pr.outputs.head-sha }}"
-    steps:
-      - name: Configure GH_HOST for enterprise compatibility
-        id: ghes-host-config
-        shell: bash
-        run: | # zizmor: ignore[github-env] - GITHUB_SERVER_URL is set by GitHub Actions, not user input.
-          # Derive GH_HOST from GITHUB_SERVER_URL so the gh CLI targets the correct
-          # GitHub instance (GHES/GHEC). On github.com this is a harmless no-op.
-          GH_HOST="${GITHUB_SERVER_URL#https://}"
-          GH_HOST="${GH_HOST#http://}"
-          echo "GH_HOST=${GH_HOST}" >> "$GITHUB_ENV"
-      - name: Check out trusted fix-context policy
-        if: github.event_name == 'issue_comment' && github.event.issue.pull_request != null && github.event.comment.body == '/maintainer-agent fix'
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          path: maintainer-fix-policy
-          persist-credentials: false
-          ref: ${{ github.workflow_sha }}
-          sparse-checkout: agent/maintainer/fix-context.cjs
-          sparse-checkout-cone-mode: false
-      - name: Create read-only token for trusted fix snapshot
-        id: fix-context-token
-        if: github.event_name == 'issue_comment' && github.event.issue.pull_request != null && github.event.comment.body == '/maintainer-agent fix'
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
-        with:
-          app-id: ${{ vars.MAINTAINER_AGENT_APP_ID }}
-          permission-contents: read
-          permission-issues: read
-          permission-pull-requests: read
-          private-key: ${{ secrets.MAINTAINER_AGENT_APP_PRIVATE_KEY }}
-          repositories: ${{ github.repository }}
-      - name: Verify the PR belongs to the maintainer agent
-        id: verify-pr
-        if: github.event_name == 'issue_comment' && github.event.issue.pull_request != null
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
-        env:
-          PUBLISHER_ID: ${{ vars.MAINTAINER_AGENT_PUBLISHER_ID }}
-        with:
-          script: |
-            if (context.payload.action !== "created" || context.payload.comment?.body !== "/maintainer-agent fix") {
-              core.setFailed("Only a new, exact /maintainer-agent fix comment can start the agent on a PR.");
-              return;
-            }
-            const { data: pr } = await github.rest.pulls.get({
-              ...context.repo, pull_number: context.payload.issue.number,
-            });
-            const repositoryID = context.payload.repository?.id;
-            if (pr.state !== "open" ||
-                !Number.isSafeInteger(repositoryID) ||
-                pr.head?.repo?.id !== repositoryID ||
-                !/^[1-9]\d*$/.test(process.env.PUBLISHER_ID ?? "") ||
-                String(pr.user?.id) !== process.env.PUBLISHER_ID ||
-                !pr.title.startsWith("[maintainer-agent] ") ||
-                !pr.labels.some(label => label.name === "maintainer-agent") ||
-                !/^[a-f0-9]{40}$/.test(pr.head.sha ?? "") ||
-                !/^agent\/[1-9][0-9]*-[a-z0-9]+(-[a-z0-9]+)*$/.test(pr.head.ref)) {
-              core.setFailed("PR commands are allowed only on open, agent-owned branches in this repository.");
-              return;
-            }
-            core.setOutput("head-sha", pr.head.sha);
-      - name: Build trusted fix context
-        if: github.event_name == 'issue_comment' && github.event.issue.pull_request != null && github.event.comment.body == '/maintainer-agent fix'
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
-        env:
-          CHECKS_READ_TOKEN: ${{ github.token }}
-          PUBLISHER_ID: ${{ vars.MAINTAINER_AGENT_PUBLISHER_ID }}
-        with:
-          github-token: ${{ steps.fix-context-token.outputs.token }}
-          script: |
-            const fs = require("node:fs");
-            const { buildFixContext, githubFixAPI } = require(
-              `${process.env.GITHUB_WORKSPACE}/maintainer-fix-policy/agent/maintainer/fix-context.cjs`);
-            const { data: pr } = await github.rest.pulls.get({
-              ...context.repo, pull_number: context.payload.issue.number,
-            });
-            const fixContext = await buildFixContext({
-              context, api: githubFixAPI(github, context.repo, getOctokit(process.env.CHECKS_READ_TOKEN)),
-              publisherID: process.env.PUBLISHER_ID,
-              triggerComment: context.payload.comment, pr,
-            });
-            const directory = "/tmp/gh-aw/maintainer-fix";
-            fs.mkdirSync(directory, { recursive: true });
-            fs.writeFileSync(`${directory}/fix.json`, JSON.stringify(fixContext, null, 2));
-            core.info(`Captured ${fixContext.threads.length} actionable review threads and ${fixContext.checks.length} failing checks.`);
-      - name: Upload trusted fix context
-        if: github.event_name == 'issue_comment' && github.event.issue.pull_request != null && github.event.comment.body == '/maintainer-agent fix'
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          if-no-files-found: error
-          name: maintainer-fix-context
-          path: /tmp/gh-aw/maintainer-fix/fix.json
-          retention-days: ${{ vars.GH_AW_DEFAULT_ARTIFACT_RETENTION_DAYS || '1' }}

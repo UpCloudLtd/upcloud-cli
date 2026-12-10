@@ -147,7 +147,7 @@ test("publisher bookkeeping replaces stale IDs and rejects incomplete runtime re
 
 test("compiled publisher records validated requests and replaces the artifact before memory saving", async t => {
   const lock = fs.readFileSync(path.join(__dirname, "../../.github/workflows/maintainer-agent.lock.yml"), "utf8");
-  const publisher = lock.match(/^  safe_outputs:\n[\s\S]*?(?=^  [a-zA-Z_][\w-]*:\n)/m)?.[0];
+  const publisher = lock.match(/^  safe_outputs:\n[\s\S]*?(?=^  [a-zA-Z_][\w-]*:\n|(?![\s\S]))/m)?.[0];
   assert.ok(publisher);
   const step = publisher.match(/- name: Validate requested writes against live repository state\n[\s\S]+?\n          script: \|\n((?: {12}[^\n]*\n)+)/)?.[1];
   assert.ok(step);
@@ -161,7 +161,7 @@ test("compiled publisher records validated requests and replaces the artifact be
   assert.match(upload, /name: repo-memory-default/);
   assert.match(upload, /overwrite: true/);
   assert.match(upload, /if-no-files-found: error/);
-  const memoryJob = lock.match(/^  push_repo_memory:\n[\s\S]*?(?=^  [a-zA-Z_][\w-]*:\n)/m)?.[0];
+  const memoryJob = lock.match(/^  push_repo_memory:\n[\s\S]*?(?=^  [a-zA-Z_][\w-]*:\n|(?![\s\S]))/m)?.[0];
   assert.match(memoryJob, /needs:[\s\S]*?- safe_outputs/);
   assert.match(memoryJob, /name: repo-memory-default/);
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "publisher-recording-"));
