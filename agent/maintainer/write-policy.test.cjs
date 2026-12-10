@@ -964,6 +964,9 @@ test("fix outputs are tied to the trusted unresolved review-thread snapshot", as
   await noted([reply, { ...commentWrite, body: "No sections at all." }], /exactly one "## Checks"/);
   await noted([commentWrite], /No reply was posted on/);
   await noted([{ ...reply, body: "Done." }, commentWrite], /does not start with a status/);
+  const maintainerReply = { ...reply, comment_id: 502 };
+  await clean([maintainerReply, commentWrite]);
+  assert.equal(maintainerReply.comment_id, 501);
 
   // Items that would write outside the snapshot are dropped, not published.
   let fix = await noted([{ ...reply, comment_id: 999 }, commentWrite], /comment 999: it is not in an included review thread/);

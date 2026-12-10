@@ -126,6 +126,7 @@ async function buildFixContext({ context, api, publisherID, triggerComment, pr }
       line: thread.line,
       originalLine: thread.originalLine,
       outdated: Boolean(thread.isOutdated),
+      rootCommentId: root.databaseId,
       kind: hasMaintainer ? "maintainer" : "suggestion",
       comments,
     });

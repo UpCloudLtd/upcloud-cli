@@ -274,6 +274,8 @@ async function validateFixOutputs({ writes, context, api, fixContext, publisherI
     if (!status) {
       notes.push(`The reply on ${match.thread.url} does not start with a status (${fixReplyStatuses.map(value => `**${value}**`).join(", ")}).`);
     }
+    // GitHub only accepts replies to a thread's top-level comment.
+    reply.comment_id = match.thread.rootCommentId ?? match.thread.comments[0].id;
     threadReplies.set(match.thread.id, { thread: match.thread, status, item: reply });
   }
   for (const thread of fixContext.threads) {

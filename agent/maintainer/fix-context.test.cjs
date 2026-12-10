@@ -51,6 +51,7 @@ test("fix snapshot includes actionable unresolved review threads and failed chec
   assert.equal(result.threads.length, 1);
   assert.equal(result.threads[0].kind, "maintainer");
   assert.equal(result.threads[0].outdated, true);
+  assert.equal(result.threads[0].rootCommentId, result.threads[0].comments[0].id);
   assert.deepEqual(result.threads[0].comments.map(comment => comment.author), ["copilot-reviewer", "maintainer"]);
   assert.equal(result.checks.length, 1);
   assert.equal(result.checks[0].annotations[0].message, "Bad name.");

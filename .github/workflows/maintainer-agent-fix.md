@@ -11,6 +11,9 @@ concurrency:
   group: maintainer-agent
   cancel-in-progress: false
   queue: max
+checkout:
+  pull-request: false
+
 timeout-minutes: 20
 strict: true
 engine:

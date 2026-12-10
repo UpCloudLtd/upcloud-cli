@@ -157,4 +157,5 @@ test("compiled fix workflow has no PR checkout or shell/edit permission and gate
   assert.match(publisher, /ref: \$\{\{ github\.workflow_sha \}\}/);
   assert.match(publisher, /permission-contents: write/);
   assert.doesNotMatch(lock, /ref: [^\n]*(?:head-sha|head\.sha|head_sha)/);
+  assert.doesNotMatch(lock, /checkout_pr_branch|Checkout PR branch/);
 });
