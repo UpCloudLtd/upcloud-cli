@@ -48,6 +48,8 @@ async function reconcileSnoozes({ api, publisherID, today = new Date().toISOStri
     if (issue.state !== "open") continue;
     const labels = new Set((issue.labels ?? []).map(label => typeof label === "string" ? label : label.name));
     if (!labels.has(snoozeLabel) && !labels.has(waitingLabel)) continue;
+    // A finding that is no longer snoozed may have moved on to approval or a blocked state.
+    if (!labels.has(snoozeLabel) && (labels.has("agent:approved") || labels.has("agent:blocked"))) continue;
     const owned = issue.state === "open" && !issue.pull_request &&
       issue.user?.id === Number(publisherID) && issue.title?.startsWith("[maintainer-agent] ") &&
       labels.has("maintainer-agent") && labels.has("agent:finding") && !labels.has("agent:activity");
@@ -72,8 +74,8 @@ async function reconcileSnoozes({ api, publisherID, today = new Date().toISOStri
         continue;
       }
 
-      if (labels.has(snoozeLabel)) await api.removeIssueLabel(issue.number, snoozeLabel);
       if (!labels.has(waitingLabel)) await api.addIssueLabel(issue.number, waitingLabel);
+      if (labels.has(snoozeLabel)) await api.removeIssueLabel(issue.number, snoozeLabel);
       const marker = reactivatedMarker(action.date);
       const comments = await api.issueComments(issue.number);
       if (!comments.some(comment => comment.user?.id === Number(publisherID) && comment.body?.includes(marker))) {
@@ -87,8 +89,8 @@ async function reconcileSnoozes({ api, publisherID, today = new Date().toISOStri
     if (labels.has("agent:approved") || labels.has("agent:blocked")) {
       throw new Error(`Snoozed issue #${issue.number} has conflicting approval or blocked state`);
     }
-    if (labels.has(snoozeLabel)) await api.removeIssueLabel(issue.number, snoozeLabel);
     if (!labels.has(waitingLabel)) await api.addIssueLabel(issue.number, waitingLabel);
+    if (labels.has(snoozeLabel)) await api.removeIssueLabel(issue.number, snoozeLabel);
     if (action.action === "unsnoozed") changed.push(issue.number);
   }
 

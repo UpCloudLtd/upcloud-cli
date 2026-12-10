@@ -88,6 +88,42 @@ test("reconciliation repairs partial snooze and unsnooze label writes", async ()
   assert.ok(issue.labels.includes(waitingLabel));
 });
 
+test("reactivation adds the waiting label before removing the snooze label", async () => {
+  const issue = finding([snoozeLabel]);
+  const comments = [stateComment(1, "<!-- maintainer-agent-snooze:2026-12-20 -->"), stateComment(2, unsnoozedConfirmation)];
+  const operations = [];
+  const api = {
+    openFindings: async () => [issue],
+    issueComments: async () => comments,
+    addIssueLabel: async (_, label) => operations.push(["add", label]),
+    removeIssueLabel: async (_, label) => operations.push(["remove", label]),
+  };
+  await reconcileSnoozes({ api, publisherID, today: "2026-12-10" });
+  assert.deepEqual(operations, [["add", waitingLabel], ["remove", snoozeLabel]]);
+});
+
+test("unsnoozed findings that were later approved or blocked are left alone", async () => {
+  for (const state of ["agent:approved", "agent:blocked"]) {
+    const operations = [];
+    const api = {
+      openFindings: async () => [finding([waitingLabel, state])],
+      issueComments: async () => [stateComment(1, "<!-- maintainer-agent-snooze:2026-12-20 -->"), stateComment(2, unsnoozedConfirmation)],
+      addIssueLabel: async (...args) => operations.push(["add", ...args]),
+      removeIssueLabel: async (...args) => operations.push(["remove", ...args]),
+    };
+    assert.deepEqual(await reconcileSnoozes({ api, publisherID, today: "2026-12-10" }), []);
+    assert.deepEqual(operations, []);
+  }
+  await assert.rejects(reconcileSnoozes({
+    api: {
+      openFindings: async () => [finding([snoozeLabel, "agent:blocked"])],
+      issueComments: async () => [stateComment(1, "<!-- maintainer-agent-snooze:2026-12-20 -->")],
+    },
+    publisherID,
+    today: "2026-12-10",
+  }), /conflicting approval or blocked state/);
+});
+
 test("a snoozed issue without a publisher-authored record fails visibly", async () => {
   await assert.rejects(reconcileSnoozes({
     api: {
