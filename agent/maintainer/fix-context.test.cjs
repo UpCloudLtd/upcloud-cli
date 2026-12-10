@@ -72,6 +72,24 @@ test("fix snapshot rejects a changed trigger and a non-agent PR", async () => {
   }), /open agent PR/);
 });
 
+test("fix snapshot includes maintainer feedback edited after the agent reply", async () => {
+  const feedback = reviewComment(601, "maintainer", 11, "2026-12-01T08:00:00Z", null, "Please change this.");
+  feedback.updatedAt = "2026-12-01T09:30:00Z";
+  const agentReply = reviewComment(602, "maintainer-agent[bot]", 10, "2026-12-01T09:00:00Z", 601, "Fixed.");
+  const api = {
+    reviewThreads: async () => [thread(6, [feedback, agentReply])],
+    checkRuns: async () => [],
+    permission: async () => "write",
+  };
+  const result = await buildFixContext({
+    context, api, publisherID: "10", triggerComment,
+    pr: { number: 12, state: "open", head: { repo: { id: 7 }, sha: "a".repeat(40) } },
+  });
+
+  assert.equal(result.threads.length, 1);
+  assert.equal(result.threads[0].comments[0].updatedAt, "2026-12-01T09:30:00Z");
+});
+
 test("fix snapshot skips oversized threads instead of truncating design context", async () => {
   const tooLarge = thread(9, [reviewComment(901, "maintainer", 11, "2026-12-01T08:00:00Z", null, "x".repeat(10001))]);
   const result = await buildFixContext({

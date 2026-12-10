@@ -106,15 +106,16 @@ async function buildFixContext({ context, api, publisherID, triggerComment, pr }
         author: isPublisher ? "maintainer-agent" : isCopilot ? "copilot-reviewer" : "maintainer",
         login,
         createdAt: comment.createdAt,
+        updatedAt: comment.updatedAt,
         body: comment.body,
       });
     }
     if (!comments.length) continue;
     const latestAgentReply = comments
       .filter(comment => comment.author === "maintainer-agent")
-      .reduce((latest, comment) => Math.max(latest, Date.parse(comment.createdAt)), -Infinity);
+      .reduce((latest, comment) => Math.max(latest, Date.parse(comment.updatedAt)), -Infinity);
     if (comments.every(comment => comment.author === "maintainer-agent" ||
-        Date.parse(comment.createdAt) <= latestAgentReply)) {
+        Date.parse(comment.updatedAt) <= latestAgentReply)) {
       exclude(thread, "no-new-review-comment");
       continue;
     }
