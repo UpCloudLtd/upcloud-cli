@@ -60,6 +60,9 @@ You decide what happens next. Each command must be a separate comment that conta
 Each fix is one attempt. Comments or edits made after the fix command are excluded; post a new \`/maintainer-agent fix\` to include them. Only inline review threads are read; PR overview comments and review summaries are not. The agent never resolves review threads.`;
 
 const fixReplyStatuses = ["Fixed", "Needs a decision", "Declined", "Question"];
+const fixRetryNotice = "After any push, wait for the PR checks to finish. " +
+  "If checks fail or further work is needed, post a new `/maintainer-agent fix` comment on this PR " +
+  "to request another attempt.";
 
 // Splits Markdown into sections by heading level, ignoring headings inside fenced code blocks.
 function markdownSections(text, level) {
@@ -333,6 +336,9 @@ async function validateFixOutputs({ writes, context, api, fixContext, publisherI
     result.body = "";
   }
   notes.unshift(...fixResultProblems(result.body, fixContext, threadReplies).map(problem => `Format: ${problem}.`));
+  if (!result.body.endsWith(fixRetryNotice)) {
+    result.body = result.body.trimEnd() + "\n\n" + fixRetryNotice;
+  }
   return { drop, notes, result, add };
 }
 

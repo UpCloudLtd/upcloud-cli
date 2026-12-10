@@ -18,10 +18,14 @@ Post each command as a new, separate comment. Users need repository `write`, `ma
 | `/maintainer-agent approve` | An eligible active agent finding | Starts an implementation attempt and proposes a draft PR. |
 | `/maintainer-agent snooze YYYY-MM-DD` | An open finding awaiting approval | Pauses it until a future UTC date, without closing it or occupying a waiting slot. |
 | `/maintainer-agent unsnooze` | A snoozed finding | Resumes it; approval remains a separate action. |
-| `/maintainer-agent fix` | An eligible open agent-owned PR | Attempts to address failing checks and eligible review feedback. |
+| `/maintainer-agent fix` | An eligible open agent-owned draft PR | Proposes one update for failing checks and eligible review feedback. |
 | `/maintainer-agent <instruction>` | An issue | Requests in-scope work, subject to the agent's publication policy. |
 
 During the pilot, snoozes require manual unsnoozing because scheduled reactivation is disabled. Discussion remains available while snoozed, but approval is blocked until the finding is resumed. Invalid snooze and unsnooze commands receive a response without changing state.
+
+The separate [fix workflow](../../.github/workflows/maintainer-agent-fix.md) reads the PR at a verified commit without checking it out or giving the agent shell or file-editing tools. The publisher can apply one proposed commit to that exact draft PR head. If the head changes during the attempt, the update is rejected rather than overwriting newer work. Update an older draft from the default branch first if its protected configuration differs. Fix proposals can change CLI, test, example and documentation files; maintainers make dependency and configuration changes themselves.
+
+After a fix push, wait for **Maintainer agent PR checks** to finish. That separate read-only PR workflow runs tests and lint on updates to same-repository `agent/` PRs, even when only non-Go files change. If checks fail or more work is needed, post a **new** `/maintainer-agent fix` comment on the PR. Do not rerun the old workflow run. The publisher includes this instruction in its result comment. Review the checks and changes before merging.
 
 ## SDK policy
 
@@ -43,7 +47,7 @@ The agent has read-oriented GitHub access. A separate publisher validates propos
 
 ## Maintenance and validation
 
-Edit workflow Markdown sources, then regenerate both GitHub Actions files with `gh aw compile maintainer-agent maintainer-agent-discuss` (gh-aw v1.2.2). Review changes before using `--approve`. Commit source and generated locks together.
+Edit workflow Markdown sources, then regenerate the GitHub Actions files with `gh aw compile maintainer-agent maintainer-agent-discuss maintainer-agent-fix` (gh-aw v1.2.2). Review changes before using `--approve`. Commit source and generated locks together.
 
 The compiler reports a shared dispatch-concurrency warning and an `artipacked` warning for a deliberately persisted read-only checkout token used by PR publication. Review these warnings and token permissions when changing the workflows or compiler.
 
@@ -51,4 +55,4 @@ Run `node --test agent/maintainer/*.test.cjs` for the agent's local tests. The *
 
 The agent uses `agent/maintainer/areas.json` and the manual workflow dropdown to select discovery areas. Update both if CLI areas change, then compile and run the local tests. The `memory/repo-assist-memory` branch holds the agent's state; do not delete or manually modify it during normal operation.
 
-To pause the agent, disable **both** workflows and cancel active runs if needed. This does not undo published issues, PRs, labels or memory.
+To pause the agent, disable the main, discussion, and fix workflows and cancel active runs if needed. This does not undo published issues, PRs, labels or memory.
