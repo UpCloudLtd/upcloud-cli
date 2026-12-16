@@ -1530,6 +1530,60 @@ test("compiled PR publication config restricts fallback writes", () => {
   assert.equal(config.push_to_pull_request_branch, undefined);
 });
 
+test("full discovery capacity skips the agent and its error-reporting path", () => {
+  const lock = fs.readFileSync(path.join(__dirname, "../../.github/workflows/maintainer-agent.lock.yml"), "utf8");
+  const job = name => lock.match(new RegExp(`^  ${name}:\\n[\\s\\S]*?(?=^  [a-zA-Z_][\\w-]*:\\n|$(?![\\s\\S]))`, "m"))?.[0];
+  const evaluate = (name, needs) => {
+    const section = job(name);
+    assert.ok(section, `missing ${name} job`);
+    const condition = section.match(/^    if: >-?\n((?: {6}.*\n)+)/m)?.[1] ??
+      section.match(/^    if: ([^\n]+)$/m)?.[1];
+    assert.ok(condition, `missing ${name} condition`);
+    const expression = condition.trim().replace(/\$\{\{\s*|\s*\}\}/g, "")
+      .replace(/needs\.([a-z][\w-]*)/g, 'needs["$1"]')
+      .replace(/\.outputs\.([a-z][\w-]*)/g, '.outputs["$1"]');
+    return Function("needs", "always", "cancelled", `return (${expression});`)(needs, () => true, () => false);
+  };
+  const needs = {
+    activation: { result: "success", outputs: {} },
+    "migrate-memory": { result: "success" },
+    "claim-approval": { result: "skipped", outputs: {} },
+    "command-preflight": { result: "skipped", outputs: {} },
+    "reconcile-snoozes": { result: "success", outputs: { "capacity-full": "true" } },
+    agent: { result: "skipped" }, detection: { result: "skipped" },
+  };
+  for (const name of ["agent", "detection", "safe_outputs", "push_repo_memory", "conclusion"]) {
+    assert.equal(evaluate(name, needs), false, name);
+  }
+  needs["reconcile-snoozes"].outputs["capacity-full"] = "false";
+  assert.equal(evaluate("agent", needs), true);
+  needs["reconcile-snoozes"].result = "skipped";
+  needs["reconcile-snoozes"].outputs["capacity-full"] = "";
+  assert.equal(evaluate("agent", needs), true);
+  needs["reconcile-snoozes"].result = "failure";
+  assert.equal(evaluate("agent", needs), false);
+  needs.agent.result = "failure";
+  assert.equal(evaluate("conclusion", needs), true);
+  assert.match(job("conclusion"), /GH_AW_FAILURE_REPORT_AS_ISSUE: "true"/);
+  const capacityJob = job("reconcile-snoozes");
+  assert.match(capacityJob, /if: github\.event_name == 'schedule' \|\| github\.event_name == 'workflow_dispatch'/);
+  assert.match(capacityJob, /- name: Reactivate due snoozed findings\n        if: github\.event_name == 'schedule'/);
+  const classifier = capacityJob.match(/- name: Determine whether to check discovery capacity[\s\S]*?script: \|\n((?: {12}[^\n]*\n)+)/)?.[1];
+  assert.ok(classifier);
+  const classify = Function("context", "process", "core", classifier);
+  const shouldCheck = (eventName, command) => {
+    let result;
+    classify({ eventName }, { env: { MANUAL_COMMAND: command } }, {
+      setOutput: (name, value) => { assert.equal(name, "required"); result = value; },
+    });
+    return result;
+  };
+  assert.equal(shouldCheck("schedule", ""), "true");
+  assert.equal(shouldCheck("workflow_dispatch", ""), "true");
+  assert.equal(shouldCheck("workflow_dispatch", "   "), "true");
+  assert.equal(shouldCheck("workflow_dispatch", "find storage features"), "false");
+});
+
 test("compiled main workflow gates the AI job on trusted preflight jobs", () => {
   const lock = fs.readFileSync(path.join(__dirname, "../../.github/workflows/maintainer-agent.lock.yml"), "utf8");
   assert.match(lock, /^  agent:\n    name: agent\n    needs:\n(?:(?:      - [^\n]+\n)+)    if: >-?\n(?:      .*\n)+/m);

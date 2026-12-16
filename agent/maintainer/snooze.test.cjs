@@ -4,7 +4,7 @@ const assert = require("node:assert/strict");
 const { test } = require("node:test");
 const {
   snoozeLabel, waitingLabel, snoozedConfirmation, unsnoozedConfirmation,
-  latestSnoozeAction, reconcileSnoozes, githubSnoozeAPI,
+  latestSnoozeAction, reconcileSnoozes, reportFindingCapacity, githubSnoozeAPI,
 } = require("./snooze.cjs");
 
 const publisherID = 10;
@@ -149,19 +149,121 @@ test("closed findings are not reactivated", async () => {
   assert.deepEqual(operations, []);
 });
 
+test("full finding queues create and refresh one capacity notice", async () => {
+  const issues = Array.from({ length: 10 }, (_, index) => ({ ...finding([waitingLabel]), number: index + 1 }));
+  const notices = [];
+  const api = {
+    openFindings: async () => issues,
+    openAgentIssues: async () => notices,
+    createCapacityIssue: async (title, body) => notices.push({
+      number: 100, title, body, state: "open", user: { id: publisherID }, labels: ["maintainer-agent"],
+    }),
+    updateCapacityIssue: async (_, title, body) => { notices[0].title = title; notices[0].body = body; },
+  };
+  const report = checkedAt => reportFindingCapacity({ api, publisherID, maximum: 10, repository: "example/cli", checkedAt });
+  assert.deepEqual(await report("2026-12-15T21:00:00.000Z"), { count: 10, full: true, created: true, updated: false });
+  assert.match(notices[0].body, /Finding limit reached.*10\/10/);
+  assert.match(notices[0].body, /\/maintainer-agent approve/);
+  assert.match(notices[0].body, /\/maintainer-agent snooze YYYY-MM-DD/);
+  notices[0].body += "\n\nMaintainer note.";
+  assert.deepEqual(await report("2026-12-16T21:00:00.000Z"), { count: 10, full: true, created: false, updated: true });
+  assert.match(notices[0].body, /Last checked: 2026-12-16T21:00:00.000Z/);
+  assert.equal(notices.length, 1);
+  issues.pop();
+  assert.deepEqual(await report(), { count: 9, full: false, created: false, updated: true });
+  assert.match(notices[0].title, /Finding capacity available/);
+  assert.match(notices[0].body, /Maintainer note\.$/);
+  issues.push(finding([waitingLabel]));
+  assert.deepEqual(await report(), { count: 10, full: true, created: false, updated: true });
+  assert.match(notices[0].title, /Finding limit reached/);
+  notices[0].state = "closed";
+  assert.deepEqual(await report(), { count: 10, full: true, created: true, updated: false });
+});
+
+test("capacity counts exclude previews, pull requests, snoozed and closed findings", async () => {
+  const issues = [
+    ...Array.from({ length: 9 }, () => finding([waitingLabel])),
+    finding([waitingLabel, "agent:waiting-sdk-tag"]),
+    { ...finding([waitingLabel]), pull_request: {} }, finding([snoozeLabel]),
+    { ...finding([waitingLabel]), state: "closed" },
+  ];
+  const api = { openFindings: async () => issues, openAgentIssues: async () => [] };
+  assert.deepEqual(await reportFindingCapacity({ api, publisherID, maximum: 10, repository: "example/cli" }),
+    { count: 9, full: false, created: false, updated: false });
+});
+
+test("invalid capacity notice markers warn without overwriting or blocking the queue decision", async () => {
+  const start = "<!-- maintainer-agent-capacity-status:start -->";
+  const end = "<!-- maintainer-agent-capacity-status:end -->";
+  for (const body of ["Maintainer's text", `${start}\nMissing end`, `${end}\n${start}`,
+    `${start}\n${start}\n${end}`, `${start}\n${end}\n${end}`]) {
+    for (const count of [9, 10]) {
+      const notice = {
+        number: 100, state: "open", title: "[maintainer-agent] Finding limit reached: maintainer review needed",
+        user: { id: publisherID }, labels: ["maintainer-agent"], body,
+      };
+      let writes = 0;
+      const api = {
+        openFindings: async () => Array.from({ length: count }, () => finding([waitingLabel])),
+        openAgentIssues: async () => [notice],
+        updateCapacityIssue: async () => { writes++; }, createCapacityIssue: async () => { writes++; },
+      };
+      const result = await reportFindingCapacity({ api, publisherID, maximum: 10, repository: "example/cli" });
+      assert.equal(result.count, count);
+      assert.equal(result.full, count === 10);
+      assert.equal(result.created, false);
+      assert.equal(result.updated, false);
+      assert.match(result.warning, /Capacity notice #100.*not updated/);
+      assert.equal(writes, 0);
+      assert.equal(notice.body, body);
+    }
+  }
+});
+
+test("capacity notices reject lookalikes and propagate GitHub failures", async () => {
+  const issues = Array.from({ length: 10 }, () => finding([waitingLabel]));
+  const notice = {
+    number: 100, state: "open", title: "[maintainer-agent] Finding limit reached: maintainer review needed",
+    user: { id: publisherID }, labels: ["maintainer-agent"],
+    body: "<!-- maintainer-agent-capacity-status:start -->\nstatus\n<!-- maintainer-agent-capacity-status:end -->",
+  };
+  for (const failedMethod of ["openFindings", "openAgentIssues", "updateCapacityIssue"]) {
+    const api = {
+      openFindings: async () => issues, openAgentIssues: async () => [notice], updateCapacityIssue: async () => {},
+      [failedMethod]: async () => { throw new Error(`GitHub ${failedMethod} failed`); },
+    };
+    await assert.rejects(reportFindingCapacity({ api, publisherID, maximum: 10, repository: "example/cli" }),
+      new RegExp(`GitHub ${failedMethod} failed`));
+  }
+  const api = {
+    openFindings: async () => issues, openAgentIssues: async () => [{ ...notice, user: { id: 11 } }],
+    createCapacityIssue: async () => { throw new Error("GitHub unavailable"); },
+  };
+  await assert.rejects(reportFindingCapacity({ api, publisherID, maximum: 10, repository: "example/cli" }), /GitHub unavailable/);
+  await assert.rejects(reportFindingCapacity({ api, publisherID: "invalid", maximum: 10, repository: "example/cli" }), /Invalid publisher ID/);
+});
+
 test("GitHub API adapter paginates issues and comments and targets the correct issue", async () => {
   const calls = [];
   const github = {
     rest: { issues: {
       listForRepo: "list-issues", listComments: "list-comments", addLabels: "add-label",
       removeLabel: "remove-label", createComment: "create-comment",
+      create: async params => { calls.push(["create", params]); },
+      update: async params => { calls.push(["update", params]); },
     } },
     paginate: async (method, params) => { calls.push([method, params]); return []; },
   };
   const api = githubSnoozeAPI(github, { owner: "example", repo: "cli" });
   await api.openFindings();
   await api.issueComments(42);
+  await api.openAgentIssues();
+  await api.createCapacityIssue("Title", "Body");
+  await api.updateCapacityIssue(42, "Updated title", "Updated body");
   assert.equal(calls[0][0], "list-issues");
   assert.equal(calls[0][1].labels, "agent:finding");
   assert.deepEqual(calls[1][1], { owner: "example", repo: "cli", issue_number: 42, per_page: 100 });
+  assert.equal(calls[2][1].labels, "maintainer-agent");
+  assert.deepEqual(calls[3], ["create", { owner: "example", repo: "cli", title: "Title", body: "Body", labels: ["maintainer-agent"] }]);
+  assert.deepEqual(calls[4], ["update", { owner: "example", repo: "cli", issue_number: 42, title: "Updated title", body: "Updated body" }]);
 });

@@ -8,6 +8,10 @@ Daily discovery is disabled. After setup and merge to the default branch, start 
 
 Review the first finding against the CLI, SDK and existing issues. Exercise discussion and snooze, approve one useful bounded finding, and verify the resulting draft PR, CI, publisher identity, memory and cost before enabling the daily schedule through a reviewed change.
 
+Manual area discovery pauses when 10 actionable findings await review. The agent creates or refreshes one publisher-owned capacity notice with a link to the queue. Approve, close or snooze findings to make room; close the notice when capacity is available. Discovery resumes on the next manual run without advancing the saved area while paused. Explicit commands remain available. If the notice's status markers are damaged, the run warns without overwriting it and still uses the live finding count. A queue filled after the precheck can still cause publication to fail.
+
+Before relying on the notice, verify it in a live run: creation and refresh without duplicates or capacity-only failure issues, and resumed discovery after a slot opens.
+
 ## Commands
 
 Post each command as a new, separate comment. Users need repository `write`, `maintain` or `admin` access, and the agent checks the target's ownership and state.

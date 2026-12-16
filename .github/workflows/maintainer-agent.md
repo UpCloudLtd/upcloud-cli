@@ -7,6 +7,7 @@ description: |
   It never does security work (Dependabot and Snyk cover that).
   Runs on manual dispatch or when an authorized user comments /maintainer-agent.
   Scheduled discovery is disabled during the initial production pilot.
+  Discovery pauses when the finding queue is full.
 
 on:
   workflow_dispatch:
@@ -358,13 +359,25 @@ jobs:
             core.setOutput("memory-blob", blob ?? "");
   reconcile-snoozes:
     needs: activation
-    if: github.event_name == 'schedule'
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: read
+    outputs:
+      capacity-full: ${{ steps.capacity.outputs.full }}
     steps:
+      - name: Determine whether to check discovery capacity
+        id: capacity-check
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          MANUAL_COMMAND: ${{ inputs.command }}
+        with:
+          script: |
+            const discovery = context.eventName === "schedule" || !(process.env.MANUAL_COMMAND ?? "").trim();
+            core.setOutput("required", String(discovery));
       - name: Check out trusted snooze policy
+        if: steps.capacity-check.outputs.required == 'true'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
@@ -372,6 +385,7 @@ jobs:
           sparse-checkout: agent/maintainer/snooze.cjs
           sparse-checkout-cone-mode: false
       - name: Create publisher token
+        if: steps.capacity-check.outputs.required == 'true'
         id: publisher-token
         uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
         with:
@@ -380,6 +394,7 @@ jobs:
           repositories: ${{ github.repository }}
           permission-issues: write
       - name: Reactivate due snoozed findings
+        if: github.event_name == 'schedule'
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
           PUBLISHER_ID: ${{ vars.MAINTAINER_AGENT_PUBLISHER_ID }}
@@ -392,6 +407,23 @@ jobs:
               publisherID: process.env.PUBLISHER_ID,
             });
             for (const number of changed) core.info(`Reactivated snoozed finding #${number}.`);
+      - name: Report a full finding queue
+        if: steps.capacity-check.outputs.required == 'true'
+        id: capacity
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          PUBLISHER_ID: ${{ vars.MAINTAINER_AGENT_PUBLISHER_ID }}
+        with:
+          github-token: ${{ steps.publisher-token.outputs.token }}
+          script: |
+            const policy = require(`${process.env.GITHUB_WORKSPACE}/agent/maintainer/snooze.cjs`);
+            const result = await policy.reportFindingCapacity({
+              api: policy.githubSnoozeAPI(github, context.repo), publisherID: process.env.PUBLISHER_ID,
+              maximum: 10, repository: `${context.repo.owner}/${context.repo.repo}`,
+            });
+            core.setOutput("full", String(result.full));
+            if (result.warning) core.warning(result.warning);
+            core.info(`Finding queue: ${result.count}/10; capacity notice ${result.created ? "created" : result.updated ? "updated" : result.warning ? "not updated" : "not needed"}.`);
   agent:
     needs: [activation, migrate-memory, claim-approval, reconcile-snoozes, command-preflight]
     if: >-
@@ -400,6 +432,7 @@ jobs:
           needs.migrate-memory.result == 'success' &&
           (needs.claim-approval.result == 'success' || needs.claim-approval.result == 'skipped') &&
           (needs.reconcile-snoozes.result == 'success' || needs.reconcile-snoozes.result == 'skipped') &&
+          needs.reconcile-snoozes.outputs.capacity-full != 'true' &&
           needs.claim-approval.outputs.ready != 'false' &&
           needs.command-preflight.outputs.ready != 'false' }}
   claim-approval:
