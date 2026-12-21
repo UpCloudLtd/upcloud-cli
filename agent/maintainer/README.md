@@ -27,6 +27,8 @@ Post each command as a new, separate comment. Users need repository `write`, `ma
 
 During the pilot, snoozes require manual unsnoozing because scheduled reactivation is disabled. Discussion remains available while snoozed, but approval is blocked until the finding is resumed. Invalid snooze and unsnooze commands receive a response without changing state.
 
+PR close and reopen events do not start a workflow during this manual-only pilot. On the next agent run from a comment on that finding or PR, trusted preflight checks the live PR and aligns the finding labels. If that run is a fix request on a closed or merged PR, it updates the finding state and skips the AI fix attempt.
+
 The separate [fix workflow](../../.github/workflows/maintainer-agent-fix.md) reads the PR at a verified commit without checking it out or giving the agent shell or file-editing tools. The publisher can apply one proposed commit to that exact draft PR head. If the head changes during the attempt, the update is rejected rather than overwriting newer work. Update an older draft from the default branch first if its protected configuration differs. Fix proposals can change CLI, test, example and documentation files; maintainers make dependency and configuration changes themselves.
 
 After a fix push, wait for **Maintainer agent PR checks** to finish. That separate read-only PR workflow runs tests and lint on updates to same-repository `agent/` PRs, even when only non-Go files change. If checks fail or more work is needed, post a **new** `/maintainer-agent fix` comment on the PR. Do not rerun the old workflow run. The publisher includes this instruction in its result comment. Review the checks and changes before merging.

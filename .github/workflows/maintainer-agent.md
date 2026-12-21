@@ -294,7 +294,8 @@ jobs:
           private-key: ${{ secrets.MAINTAINER_AGENT_APP_PRIVATE_KEY }}
           repositories: ${{ github.repository }}
           permission-issues: write
-      - name: Handle snooze command without AI
+          permission-pull-requests: read
+      - name: Reconcile PR state and handle issue command before AI
         id: preflight
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
@@ -698,6 +699,7 @@ safe-outputs:
       uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
       env:
         AGENT_OUTPUT: ${{ steps.setup-agent-output-env.outputs.GH_AW_AGENT_OUTPUT }}
+        AREA_FACTS: /tmp/gh-aw/maintainer-area-validation/facts/facts.json
         AREA_MEMORY: /tmp/gh-aw/maintainer-area-validation/memory/notes.json
         OUTPUT_TYPES: ${{ needs.agent.outputs.output_types }}
         DETECTION_CONCLUSION: ${{ needs.detection.outputs.detection_conclusion }}

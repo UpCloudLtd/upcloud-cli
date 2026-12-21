@@ -9,6 +9,7 @@ const { test } = require("node:test");
 const {
   run, validateBatch, commandPreflight, approvalLifecycle, githubAPI, pruneMaintainerChecklist, pullRequestBody, pullRequestPreamble,
   addMaintainerOptions, maintainerOptions, findingActions, appendFindingActions, appendSnoozeConfirmation,
+  reconcileFromPullRequestRun,
 } = require("./write-policy.cjs");
 const { snoozeLabel, waitingLabel, snoozedMarker, unsnoozedMarker, snoozedConfirmation,
   unsnoozedConfirmation } = require("./snooze.cjs");
@@ -106,6 +107,8 @@ function preflightFixture(body, { labels = issue.labels, state = "open", comment
     issue: async () => live,
     comment: async () => trigger,
     permission: async () => "write",
+    allPulls: async () => [],
+    pull: async () => null,
     issueComments: async () => thread,
     postIssueComment: async (_, text) => {
       const posted = { id: 100 + thread.length, user: { id: 10 }, body: text };
@@ -137,6 +140,88 @@ test("preflight handles valid snooze and unsnooze directly, once per command", a
   assert.deepEqual(f.changes.slice(2), [`add:${waitingLabel}`, `remove:${snoozeLabel}`]);
   await f.act();
   assert.equal(f.thread.length, 2);
+  assert.equal(f.changes.length, 4);
+});
+
+test("related issue runs reconcile closed and reopened agent PR labels", async () => {
+  const f = preflightFixture("/maintainer-agent check this finding", {
+    labels: ["maintainer-agent", "agent:finding", "agent:approved", "agent:awaiting-maintainer", snoozeLabel],
+  });
+  const pr = {
+    number: 501, user: { id: 10 }, title: "[maintainer-agent] Example implementation",
+    labels: ["maintainer-agent"],
+    head: { ref: "agent/42-example-approval-12", repo: { full_name: "example/cli" } },
+    state: "closed", merged_at: null,
+  };
+  f.api.allPulls = async () => [pr];
+  f.api.pull = async () => pr;
+  assert.deepEqual(await f.act(), { ready: true });
+  assert.deepEqual(f.changes, ["add:agent:blocked", "remove:agent:approved", "remove:agent:awaiting-maintainer",
+    `remove:${snoozeLabel}`]);
+  assert.ok(f.live.labels.includes("agent:blocked"));
+  assert.deepEqual(f.thread, []);
+
+  pr.state = "open";
+  f.trigger.id++;
+  assert.deepEqual(await f.act(), { ready: true });
+  assert.deepEqual(f.changes.slice(4), ["add:agent:approved", "remove:agent:blocked"]);
+  assert.ok(f.live.labels.includes("agent:approved"));
+  assert.ok(!f.live.labels.includes("agent:blocked"));
+  await f.act();
+  assert.equal(f.changes.length, 6);
+});
+
+test("issue runs do not reconcile for commenters without write permission", async () => {
+  const f = preflightFixture("/maintainer-agent check this finding", {
+    labels: ["maintainer-agent", "agent:finding", "agent:approved"],
+  });
+  f.api.permission = async () => "read";
+  f.api.allPulls = async () => { throw new Error("must not inspect PR state"); };
+  assert.deepEqual(await f.act(), { ready: true });
+  assert.deepEqual(f.changes, []);
+  assert.deepEqual(f.thread, []);
+});
+
+test("PR fix runs reconcile related finding state and stop for closed PRs", async () => {
+  const f = preflightFixture("/maintainer-agent fix", {
+    labels: ["maintainer-agent", "agent:finding", "agent:approved"],
+  });
+  const pr = {
+    number: 501, user: { id: 10 }, title: "[maintainer-agent] Example implementation",
+    labels: ["maintainer-agent"],
+    head: { ref: "agent/42-example-approval-12", repo: { full_name: "example/cli" } },
+    state: "closed", merged_at: null,
+  };
+  const context = {
+    ...f.context,
+    payload: {
+      ...f.context.payload,
+      issue: { number: pr.number, pull_request: {} },
+      comment: f.trigger,
+      repository: { id: 123 },
+    },
+  };
+  f.api.pull = async () => pr;
+  f.api.allPulls = async () => [pr];
+  const result = await reconcileFromPullRequestRun({ context, api: f.api, publisherID });
+  assert.equal(result.runFix, false);
+  assert.match(result.skipReason, /PR is closed/);
+  assert.deepEqual(f.changes, ["add:agent:blocked", "remove:agent:approved"]);
+  assert.ok(f.live.labels.includes("agent:blocked"));
+
+  pr.state = "open";
+  f.trigger.id++;
+  const reopened = await reconcileFromPullRequestRun({ context, api: f.api, publisherID });
+  assert.equal(reopened.runFix, true);
+  assert.deepEqual(f.changes.slice(2), ["add:agent:approved", "remove:agent:blocked"]);
+  assert.ok(f.live.labels.includes("agent:approved"));
+
+  pr.state = "closed";
+  pr.merged_at = "2026-12-21T12:00:00Z";
+  f.trigger.id++;
+  const merged = await reconcileFromPullRequestRun({ context, api: f.api, publisherID });
+  assert.equal(merged.runFix, false);
+  assert.match(merged.skipReason, /PR is merged/);
   assert.equal(f.changes.length, 4);
 });
 
@@ -305,6 +390,7 @@ test("publisher groups all maintainer actions in one section on every new findin
   assert.match(findingActions, /```text\n\/maintainer-agent approve\n```/);
   assert.match(findingActions, /```text\n\/maintainer-agent snooze YYYY-MM-DD\n```/);
   assert.match(findingActions, /future UTC date/);
+  assert.match(findingActions, /manual-only pilot, snoozes do not reactivate automatically/);
   assert.match(findingActions, /```text\n\/maintainer-agent unsnooze\n```/);
   assert.match(findingActions, /approval is blocked/);
   assert.match(items[0].body, /\[Command reference\]\(https:\/\/github.com\/example\/cli\/blob\/HEAD\/agent\/maintainer\/README.md#commands\)/);
@@ -857,6 +943,9 @@ test("approval PR bodies need the specification structure and an explicit comple
 
 test("publisher inserts and enforces the fixed Maintainer options section", () => {
   const body = addMaintainerOptions(prBody());
+  assert.match(maintainerOptions, /PR close and reopen events do not start a workflow/);
+  assert.match(maintainerOptions, /next agent run related to that finding or PR/);
+  assert.doesNotMatch(maintainerOptions, /\/maintainer-agent reconcile/);
   assert.equal(pullRequestBody(body).incomplete, false);
   assert.equal(body.split("## Maintainer options").length, 2);
   assert.ok(body.indexOf("## Maintainer options") > body.indexOf("## Testing"));
@@ -1355,10 +1444,41 @@ test("production pilot has manual and comment triggers but no scheduled trigger"
   assert.ok(triggers);
   assert.match(source, /^  workflow_dispatch:/m);
   assert.match(source, /^  slash_command:/m);
+  assert.doesNotMatch(source, /^  pull_request:/m);
   assert.doesNotMatch(source, /^  schedule:/m);
+  const readme = fs.readFileSync(path.join(__dirname, "../../agent/maintainer/README.md"), "utf8");
+  assert.match(readme, /next agent run from a comment on that finding or PR/);
+  assert.doesNotMatch(readme, /\/maintainer-agent reconcile/);
   assert.match(triggers, /^  workflow_dispatch:/m);
   assert.match(triggers, /^  issue_comment:/m);
   assert.doesNotMatch(triggers, /^  schedule:/m);
+  const preflight = lock.match(/^  command-preflight:\n[\s\S]*?(?=^  [a-zA-Z_][\w-]*:\n|(?![\s\S]))/m)?.[0];
+  assert.ok(preflight);
+  assert.match(preflight, /permission-pull-requests: read/);
+  const discussSource = fs.readFileSync(path.join(__dirname, "../../.github/workflows/maintainer-agent-discuss.md"), "utf8");
+  const discussLock = fs.readFileSync(path.join(__dirname, "../../.github/workflows/maintainer-agent-discuss.lock.yml"), "utf8");
+  assert.match(discussSource, /commandPreflight\(\{ context, api: githubAPI\(github, context\.repo\)/);
+  const discussPreflight = discussLock.match(/^  command-preflight:\n[\s\S]*?(?=^  [a-zA-Z_][\w-]*:\n|(?![\s\S]))/m)?.[0];
+  assert.ok(discussPreflight);
+  assert.match(discussPreflight, /permission-issues: write/);
+  assert.match(discussPreflight, /permission-pull-requests: read/);
+});
+
+test("closed PR reconciliation runs before fix snapshot and prevents AI execution", () => {
+  const source = fs.readFileSync(path.join(__dirname, "../../.github/workflows/maintainer-agent-fix.md"), "utf8");
+  const lock = fs.readFileSync(path.join(__dirname, "../../.github/workflows/maintainer-agent-fix.lock.yml"), "utf8");
+  assert.match(source, /events: \[pull_request_comment\]/);
+  assert.doesNotMatch(source, /^  pull_request:/m);
+  assert.doesNotMatch(source, /^  schedule:/m);
+  const reconcile = lock.match(/^  reconcile-related:\n[\s\S]*?(?=^  [a-zA-Z_][\w-]*:\n|(?![\s\S]))/m)?.[0];
+  const snapshot = lock.match(/^  snapshot:\n[\s\S]*?(?=^  [a-zA-Z_][\w-]*:\n|(?![\s\S]))/m)?.[0];
+  const agent = lock.match(/^  agent:\n[\s\S]*?(?=^  [a-zA-Z_][\w-]*:\n|(?![\s\S]))/m)?.[0];
+  assert.ok(reconcile && snapshot && agent);
+  assert.match(reconcile, /permission-issues: write/);
+  assert.match(reconcile, /permission-pull-requests: read/);
+  assert.match(snapshot, /needs\.reconcile-related\.outputs\.run-fix == 'true'/);
+  assert.match(agent, /needs\.reconcile-related\.outputs\.run-fix == 'true'/);
+  assert.match(agent, /needs\.snapshot\.result == 'success'/);
 });
 
 test("agent PR checks run tests and lint without path filters or persistent credentials", () => {
@@ -1914,7 +2034,9 @@ test("publication retains its original UTC month when GitHub calls cross midnigh
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "agent-month-boundary-"));
   t.after(() => fs.rmSync(dir, { recursive: true }));
   const artifact = path.join(dir, "agent_output.json");
-  const startedAt = "2026-11-30T23:59:59.000Z";
+  const factsPath = path.join(dir, "facts.json");
+  fs.writeFileSync(factsPath, JSON.stringify({ today: "2026-11-30", month: "2026-11" }));
+  const startedAt = "2026-12-01T00:00:01.000Z";
   let clock = startedAt;
   const RealDate = Date;
   t.mock.method(globalThis, "Date", class extends RealDate {
@@ -1936,6 +2058,7 @@ test("publication retains its original UTC month when GitHub calls cross midnigh
   };
   await run({ github, context: scheduled, env: {
     AGENT_OUTPUT: artifact, OUTPUT_TYPES: "create_issue", PUBLISHER_ID: publisherID,
+    AREA_FACTS: factsPath,
     DETECTION_CONCLUSION: "success", DETECTION_SUCCESS: "true", DETECTION_RAN: "true",
   } });
   const published = JSON.parse(fs.readFileSync(artifact)).items[0];
@@ -1943,13 +2066,14 @@ test("publication retains its original UTC month when GitHub calls cross midnigh
   assert.ok(published.body.includes(`Snapshot: ${startedAt} UTC.`));
   assert.match(published.body, /Calendar month 2026-11: UTC dates 2026-11-01 through 2026-11-30/);
   assert.match(published.body, /month to date/);
-  assert.ok(!published.body.includes("2026-12-01"));
+  assert.doesNotMatch(published.body, /Calendar month 2026-11: UTC dates 2026-11-01 through 2026-12-01/);
 });
 
 test("compiled workflow clears untrusted publication evidence before validation and saves only verified memory", () => {
   const lock = fs.readFileSync(path.join(__dirname, "../../.github/workflows/maintainer-agent.lock.yml"), "utf8");
   const publisher = lock.match(/^  safe_outputs:\n[\s\S]*?(?=^  [a-zA-Z_][\w-]*:\n|(?![\s\S]))/m)?.[0];
   assert.ok(publisher);
+  assert.match(publisher, /AREA_FACTS: \/tmp\/gh-aw\/maintainer-area-validation\/facts\/facts\.json/);
   assert.ok(publisher.indexOf("Setup agent output environment variable") <
     publisher.indexOf("Clear untrusted publication evidence"));
   assert.ok(publisher.indexOf("Download trusted area facts") <

@@ -46,8 +46,47 @@ tools:
     min-integrity: none
 
 jobs:
-  snapshot:
+  reconcile-related:
     needs: activation
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      run-fix: ${{ steps.reconcile.outputs.run-fix }}
+    steps:
+      - name: Check out trusted reconciliation policy
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.workflow_sha }}
+          persist-credentials: false
+      - name: Create publisher token for state reconciliation
+        id: publisher-token
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          app-id: ${{ vars.MAINTAINER_AGENT_APP_ID }}
+          private-key: ${{ secrets.MAINTAINER_AGENT_APP_PRIVATE_KEY }}
+          repositories: ${{ github.repository }}
+          permission-issues: write
+          permission-pull-requests: read
+      - name: Reconcile finding labels from the PR state
+        id: reconcile
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          PUBLISHER_ID: ${{ vars.MAINTAINER_AGENT_PUBLISHER_ID }}
+        with:
+          github-token: ${{ steps.publisher-token.outputs.token }}
+          script: |
+            const policy = require(`${process.env.GITHUB_WORKSPACE}/agent/maintainer/write-policy.cjs`);
+            const result = await policy.reconcileFromPullRequestRun({
+              context, api: policy.githubAPI(github, context.repo), publisherID: process.env.PUBLISHER_ID,
+            });
+            if (result.changed) core.info(`Reconciled finding labels from PR #${context.payload.issue.number}.`);
+            if (result.skipReason) core.info(result.skipReason);
+            core.setOutput("run-fix", String(result.runFix));
+  snapshot:
+    needs: [activation, reconcile-related]
+    if: needs.reconcile-related.outputs.run-fix == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -103,7 +142,8 @@ jobs:
           if-no-files-found: error
           retention-days: 1
   agent:
-    needs: [activation, snapshot]
+    needs: [activation, reconcile-related, snapshot]
+    if: needs.reconcile-related.outputs.run-fix == 'true' && needs.snapshot.result == 'success'
 
 steps:
   - name: Download trusted fix snapshot

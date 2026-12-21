@@ -117,7 +117,8 @@ jobs:
           private-key: ${{ secrets.MAINTAINER_AGENT_APP_PRIVATE_KEY }}
           repositories: ${{ github.repository }}
           permission-issues: write
-      - name: Check discussion before AI
+          permission-pull-requests: read
+      - name: Reconcile PR state and check discussion before AI
         id: preflight
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:

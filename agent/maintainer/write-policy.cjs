@@ -55,7 +55,9 @@ You decide what happens next. Each command must be a separate comment that conta
 | Approve a design change suggested in a review thread | Reply in that thread with your decision, for example: "Agree, do this in this PR." Then comment \`/maintainer-agent fix\`. The agent implements the decision and adds it to Approved decisions with a link to your reply. |
 | Reject a review comment | Resolve the thread. The agent ignores resolved threads. |
 | Change the code yourself | Push commits to this branch. A later \`/maintainer-agent fix\` uses the PR's current head commit. Changes to protected agent configuration are rejected. |
-| Stop this work | Close the PR without merging. The finding is marked \`agent:blocked\`, and the agent will not open another PR for it. |
+| Stop this work | Close the PR without merging. The next agent run on its finding or PR updates the finding to blocked. |
+
+During this manual-only pilot, PR close and reopen events do not start a workflow. The next agent run related to that finding or PR checks the live PR and updates the finding labels to match its state.
 
 Each fix is one attempt. Comments or edits made after the fix command are excluded; post a new \`/maintainer-agent fix\` to include them. Only inline review threads are read; PR overview comments and review summaries are not. The agent never resolves review threads.`;
 
@@ -379,7 +381,7 @@ Pause this finding without closing it:
 /maintainer-agent snooze YYYY-MM-DD
 \`\`\`
 
-Use a future UTC date. The issue stays open, stops counting against the waiting-for-approval limit, and becomes active again on that date. You can still discuss it while it is snoozed, but approval is blocked.
+Use a future UTC date. The issue stays open and stops counting against the waiting-for-approval limit. During this manual-only pilot, snoozes do not reactivate automatically; a maintainer must post the unsnooze command. Once scheduled discovery is enabled, due snoozes will reactivate automatically. You can still discuss a snoozed finding, but approval is blocked.
 
 Resume a snoozed finding early:
 
@@ -956,14 +958,14 @@ function githubAPI(github, repo) {
       return (await response.json()).status === "ahead";
     },
     allPulls: () => github.paginate(api.pulls.list, { ...repo, state: "all", per_page: 100 }),
-    activityStatistics: async (publisherID, months, capturedAt) => {
+    activityStatistics: async (publisherID, months, capturedAt, reportToday = capturedAt.slice(0, 10)) => {
       const issues = await github.paginate(api.issues.listForRepo, {
         ...repo, state: "all", labels: "agent:finding", per_page: 100,
       });
       const pulls = await github.paginate(api.pulls.list, { ...repo, state: "all", per_page: 100 });
       return new Map(months.map(month => {
         const stats = calculate({ issues, pulls, publisherID, repo: `${repo.owner}/${repo.repo}`,
-          today: capturedAt.slice(0, 10), month });
+          today: reportToday, month });
         return [month, render(stats, capturedAt)];
       }));
     },
@@ -1077,6 +1079,9 @@ async function commandPreflight({ context, api, publisherID, today = new Date().
   const command = commandFrom(context.payload);
   const snooze = /^\/maintainer-agent (?:snooze|unsnooze)(?:\s|$)/.test(command);
   const discussion = isDiscussion(command);
+  if (context.eventName === "issue_comment" && !context.payload.issue?.pull_request) {
+    await reconcileFromIssueRun({ context, api, publisherID });
+  }
   if (!snooze && !discussion) return { ready: true };
   assert(context.eventName === "issue_comment" && !context.payload.issue?.pull_request,
     "command preflight requires a finding issue comment");
@@ -1132,14 +1137,112 @@ async function commandPreflight({ context, api, publisherID, today = new Date().
   return { ready: false };
 }
 
+async function reconcileIssuePRState({ api, publisherID, context, issueNumber }) {
+  const id = Number(publisherID);
+  const finding = await api.issue(issueNumber);
+  if (finding.state !== "open" || finding.pull_request || finding.user?.id !== id ||
+      !finding.title.startsWith(prefix) || !labelsOf(finding).has("maintainer-agent") ||
+      !labelsOf(finding).has("agent:finding") || labelsOf(finding).has("agent:activity") ||
+      labelsOf(finding).has(waitingForTag)) {
+    return { matched: false };
+  }
+  const candidates = (await api.allPulls()).filter(pr => belongsToFinding(pr, context, issueNumber) &&
+    pr.user?.id === id && pr.title.startsWith(prefix) && labelsOf(pr).has("maintainer-agent"));
+  if (candidates.length !== 1) return { matched: false, ambiguous: candidates.length > 1 };
+  const pr = await api.pull(candidates[0].number);
+  if (!belongsToFinding(pr, context, issueNumber) || pr.user?.id !== id ||
+      !pr.title.startsWith(prefix) || !labelsOf(pr).has("maintainer-agent")) return { matched: false };
+  if (pr.merged_at || !["open", "closed"].includes(pr.state)) {
+    return { matched: true, changed: false, prState: pr.state, merged: Boolean(pr.merged_at) };
+  }
+
+  const desired = pr.state === "open" ? "agent:approved" : "agent:blocked";
+  const remove = pr.state === "open"
+    ? ["agent:blocked", waitingLabel, snoozeLabel]
+    : ["agent:approved", waitingLabel, snoozeLabel];
+  const live = await api.issue(issueNumber);
+  if (live.state !== "open" || live.user?.id !== id || !live.title.startsWith(prefix) ||
+      !labelsOf(live).has("agent:finding") || !labelsOf(live).has("maintainer-agent")) {
+    return { matched: true, changed: false };
+  }
+  const labels = labelsOf(live);
+  let changed = false;
+  if (!labels.has(desired)) {
+    await api.addIssueLabel(issueNumber, desired);
+    changed = true;
+  }
+  for (const label of remove) {
+    if (labels.has(label)) {
+      await api.removeIssueLabel(issueNumber, label);
+      changed = true;
+    }
+  }
+  return { matched: true, changed, prState: pr.state, merged: Boolean(pr.merged_at) };
+}
+
+async function reconcileFromIssueRun({ context, api, publisherID }) {
+  const { payload } = context;
+  const event = payload.comment;
+  const number = payload.issue?.number;
+  if (payload.action !== "created" || !positiveInt(number) || !positiveInt(event?.id) ||
+      event.user?.type !== "User" || event.user.id === Number(publisherID)) return { matched: false };
+  const [comment, permission] = await Promise.all([
+    api.comment(event.id), api.permission(event.user.login),
+  ]);
+  if (comment.body !== event.body || comment.user?.id !== event.user.id ||
+      comment.created_at !== comment.updated_at ||
+      comment.issue_url !== (await api.issue(number)).url ||
+      !["admin", "maintain", "write"].includes(permission)) return { matched: false };
+  return reconcileIssuePRState({ api, publisherID, context, issueNumber: number });
+}
+
+async function reconcileFromPullRequestRun({ context, api, publisherID }) {
+  const { payload } = context;
+  const event = payload.comment;
+  const id = Number(publisherID);
+  if (context.eventName !== "issue_comment" || !payload.issue?.pull_request || payload.action !== "created" ||
+      !positiveInt(payload.issue.number) || !positiveInt(event?.id) || event.body !== "/maintainer-agent fix" ||
+      event.user?.type !== "User" || event.user.id === id || !/^[1-9]\d*$/.test(String(publisherID))) {
+    return { related: false, runFix: true };
+  }
+  const [comment, permission, pr] = await Promise.all([
+    api.comment(event.id), api.permission(event.user.login), api.pull(payload.issue.number),
+  ]);
+  if (comment.body !== event.body || comment.user?.id !== event.user.id || comment.created_at !== comment.updated_at ||
+      !["admin", "maintain", "write"].includes(permission) || !pr.head?.repo ||
+      pr.head.repo.full_name?.toLowerCase() !== `${context.repo.owner}/${context.repo.repo}`.toLowerCase() ||
+      pr.user?.id !== id || !pr.title.startsWith(prefix) || !labelsOf(pr).has("maintainer-agent")) {
+    return { related: false, runFix: true };
+  }
+  const branch = branchPattern.exec(pr.head.ref ?? "");
+  if (!branch) return { related: false, runFix: true };
+  const findingNumber = Number(branch[1]);
+  const result = await reconcileIssuePRState({ api, publisherID, context, issueNumber: findingNumber });
+  const runFix = result.matched && result.prState === "open" && !result.merged;
+  const skipReason = runFix ? null : result.prState === "closed" && result.merged
+    ? "The agent PR is merged; skipping the fix attempt."
+    : result.prState === "closed"
+      ? "The agent PR is closed; its finding was reconciled and the fix attempt skipped."
+      : result.ambiguous
+        ? "Multiple agent PRs match this finding; skipping the fix attempt without changing labels."
+        : "Could not verify an eligible open finding for this PR; skipping the fix attempt.";
+  return { ...result, related: true, runFix, skipReason };
+}
+
 async function run({ github, context, env = process.env, discussionOnly = false }) {
   const capturedAt = new Date().toISOString();
-  const reportMonth = capturedAt.slice(0, 7);
   if (!env.AGENT_OUTPUT) {
     assert(!env.OUTPUT_TYPES && env.DETECTION_CONCLUSION === "skipped" &&
       env.DETECTION_SUCCESS === "true" && env.DETECTION_RAN === "false", "missing or unverified agent output");
     return;
   }
+  const facts = env.AREA_FACTS ? JSON.parse(fs.readFileSync(env.AREA_FACTS, "utf8")) : null;
+  const reportToday = facts?.today ?? capturedAt.slice(0, 10);
+  const reportMonth = facts?.month ?? reportToday.slice(0, 7);
+  const reportDate = new Date(`${reportToday}T00:00:00.000Z`);
+  assert(/^\d{4}-\d{2}-\d{2}$/.test(reportToday) && Number.isFinite(reportDate.getTime()) &&
+    reportDate.toISOString().slice(0, 10) === reportToday && /^\d{4}-(?:0[1-9]|1[0-2])$/.test(reportMonth) &&
+    reportMonth === reportToday.slice(0, 7), "invalid trusted report date or month");
   const output = JSON.parse(fs.readFileSync(env.AGENT_OUTPUT, "utf8"));
   assert(Array.isArray(output.items), "malformed agent output");
   const fixContext = context.payload.comment?.body === "/maintainer-agent fix" && env.FIX_CONTEXT_FILE
@@ -1159,7 +1262,7 @@ async function run({ github, context, env = process.env, discussionOnly = false 
   const api = githubAPI(github, context.repo);
   const validated = await validateBatch({
     items: output.items, context, publisherID: env.PUBLISHER_ID,
-    api, month: reportMonth, today: capturedAt.slice(0, 10), discussionOnly,
+    api, month: reportMonth, today: reportToday, discussionOnly,
     approvalRun: `${env.GITHUB_RUN_ID}:${env.GITHUB_RUN_ATTEMPT}`,
     fixContext,
   });
@@ -1234,7 +1337,7 @@ async function run({ github, context, env = process.env, discussionOnly = false 
       }
     }
     const statistics = await api.activityStatistics(env.PUBLISHER_ID,
-      [...new Set([reportMonth, ...archives.map(item => item.month)])], capturedAt);
+      [...new Set([reportMonth, ...archives.map(item => item.month)])], capturedAt, reportToday);
     for (const item of activityWrites) {
       const pruned = await pruneMaintainerChecklist(item.body, context.repo, number => api.issue(number));
       item.body = pruned.body;
@@ -1289,6 +1392,6 @@ async function approvalFailureNotice({ context, api, publisherID, approvalRun, r
 
 module.exports = {
   run, validateBatch, commandPreflight, approvalLifecycle, approvalFailureNotice, githubAPI, pruneMaintainerChecklist,
-  pullRequestBody, pullRequestPreamble, addMaintainerOptions, maintainerOptions, validateFixOutputs,
+  pullRequestBody, pullRequestPreamble, addMaintainerOptions, maintainerOptions, validateFixOutputs, reconcileFromPullRequestRun,
   findingActions, appendFindingActions, appendSnoozeConfirmation,
 };
