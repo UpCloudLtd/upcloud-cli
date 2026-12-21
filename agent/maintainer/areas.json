@@ -1,0 +1,79 @@
+{
+  "groups": [
+    {
+      "id": "servers",
+      "name": "Servers",
+      "commands": ["server", "servergroup"],
+      "tags": ["server", "server-group", "server_size"]
+    },
+    {
+      "id": "block-storage",
+      "name": "Block storage",
+      "commands": ["storage"],
+      "tags": ["storage"]
+    },
+    {
+      "id": "networking",
+      "name": "Networking",
+      "commands": ["network", "ipaddress", "router"],
+      "tags": ["network", "ip_address", "router"]
+    },
+    {
+      "id": "network-peering",
+      "name": "Network peering",
+      "commands": ["networkpeering"],
+      "tags": ["network-peering"]
+    },
+    {
+      "id": "load-balancers",
+      "name": "Load balancers",
+      "commands": ["loadbalancer"],
+      "tags": ["load-balancer"]
+    },
+    {
+      "id": "gateways",
+      "name": "Gateways",
+      "commands": ["gateway"],
+      "tags": ["gateway"]
+    },
+    {
+      "id": "file-storage",
+      "name": "File storage",
+      "commands": ["filestorage"],
+      "tags": ["file-storage"]
+    },
+    {
+      "id": "kubernetes",
+      "name": "Kubernetes",
+      "commands": ["kubernetes"],
+      "tags": ["kubernetes"]
+    },
+    {
+      "id": "managed-databases",
+      "name": "Managed databases",
+      "commands": ["database"],
+      "tags": ["database"]
+    },
+    {
+      "id": "object-storage",
+      "name": "Object storage",
+      "commands": ["objectstorage"],
+      "tags": ["object-storage-2"]
+    },
+    {
+      "id": "account-and-other",
+      "name": "Account and other",
+      "commands": ["account", "partner", "auditlog", "host", "zone", "stack"],
+      "tags": [
+        "upcloud", "account", "currency", "device", "events", "host", "audit-logs",
+        "partner", "permission", "plan", "price", "tag", "timezone", "account-tokens",
+        "vnc_keymap", "zone"
+      ]
+    }
+  ],
+  "unclassified": {
+    "id": "not-in-cli",
+    "name": "Not in the CLI yet"
+  },
+  "ignoredCommands": ["all", "base", "root"]
+}
