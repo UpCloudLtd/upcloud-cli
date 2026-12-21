@@ -42,7 +42,8 @@ tools:
   github:
     toolsets: [repos]
     github-token: ${{ secrets.GITHUB_TOKEN }}
-    min-integrity: approved
+    allowed-repos: ["upcloudltd/upcloud-cli"]
+    min-integrity: none
 
 jobs:
   snapshot:

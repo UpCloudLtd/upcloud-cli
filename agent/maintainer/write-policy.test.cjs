@@ -1437,8 +1437,8 @@ test("compiled publisher tokens are repository-scoped and isolated from AI and d
     return match[0];
   };
   for (const [name, handlers] of [
-    ["maintainer-agent", ["create-issue", "close-issue", "add-comment", "create-pull-request", "add-labels", "remove-labels",
-      "update-issue", "update-pull-request"]],
+    ["maintainer-agent", ["create-issue", "close-issue", "add-comment", "create-pull-request", "add-labels",
+      "update-issue"]],
     ["maintainer-agent-discuss", ["add-comment"]],
   ]) {
     const lock = load(name);
@@ -2088,7 +2088,7 @@ test("compiled detection gate blocks threats and detector failures even with cha
     const result = spawnSync("bash", ["-c", script], {
       env: {
         ...process.env, RUNNER_TEMP: dir, FIXTURE_VERDICT: verdictFile,
-        AGENT_RESULT: "success", RUN_DETECTION: "true", DETECTOR_INSTALL: "success", DETECTOR_RUN: "success",
+        AGENT_RESULT: "success", RUN_DETECTION: "true", DETECTOR_RUN: "success",
         MEMORY_CHECK: "success", ...overrides,
       },
     });
@@ -2110,12 +2110,47 @@ test("compiled detection gate blocks threats and detector failures even with cha
     assert.equal(execute(), 1, signal);
   }
   fs.writeFileSync(verdictFile, JSON.stringify(clean));
+  assert.equal(execute({ DETECTOR_INSTALL: "failure" }), 0, "does not depend on the gh-aw internal installer step");
   assert.equal(execute({ DETECTOR_RUN: "failure" }), 1, "stale clean verdict after a detector failure");
   assert.equal(execute({ AGENT_RESULT: "failure" }), 1, "agent failure");
   assert.equal(execute(), 0, "clean verdict permits memory");
+  assert.doesNotMatch(gate[0], /DETECTOR_INSTALL|steps\.threat_detect_install/);
   assert.match(lock, /push_repo_memory:\n[\s\S]*?needs\.detection\.result == 'success'/);
   assert.match(lock, /safe_outputs:\n[\s\S]*?needs\.detection\.result == 'success'/);
   assert.ok(lock.indexOf("Validate requested writes against live repository state") < lock.indexOf("Process Safe Outputs"));
+});
+
+test("fix workflow allows repository-scoped reads at pinned commits", () => {
+  const source = fs.readFileSync(path.join(__dirname, "../../.github/workflows/maintainer-agent-fix.md"), "utf8");
+  const lock = fs.readFileSync(path.join(__dirname, "../../.github/workflows/maintainer-agent-fix.lock.yml"), "utf8");
+  assert.match(source, /allowed-repos: \["upcloudltd\/upcloud-cli"\]/);
+  assert.match(source, /min-integrity: none/);
+  assert.match(source, /bash: false[\s\S]*cli-proxy: false/);
+  assert.match(lock, /GH_AW_GITHUB_REPOS: '\["upcloudltd\/upcloud-cli"\]'/);
+  assert.match(lock, /"min-integrity": "none"/);
+});
+
+test("main workflow sets Go from go.mod, gates lint to approvals, and minimizes unused outputs", () => {
+  const source = fs.readFileSync(path.join(__dirname, "../../.github/workflows/maintainer-agent.md"), "utf8");
+  const lock = fs.readFileSync(path.join(__dirname, "../../.github/workflows/maintainer-agent.lock.yml"), "utf8");
+  const agent = lock.match(/^  agent:\n[\s\S]*?(?=^  [a-zA-Z_][\w-]*:\n|(?![\s\S]))/m)?.[0];
+  assert.ok(agent);
+  const setup = agent.match(/- name: Set up Go\n[\s\S]*?(?=\n      - name:)/)?.[0];
+  assert.ok(setup);
+  assert.match(setup, /go-version-file: go\.mod/);
+  const lint = agent.match(/- name: Install golangci-lint\n[\s\S]*?(?=\n      - name:)/)?.[0];
+  assert.ok(lint);
+  assert.match(lint, /if: github\.event_name == 'issue_comment' && github\.event\.issue\.pull_request == null && github\.event\.comment\.body == '\/maintainer-agent approve'/);
+  assert.match(source, /go test \$\(go list \.\/\.\.\. \| grep -v '\/internal\/config'\)/);
+  assert.match(source, /full `make test` suite with that environment/);
+
+  const encodedConfig = lock.match(/^\s+GH_AW_SAFE_OUTPUTS_CONFIG: ("(?:\\.|[^"])*")$/m)?.[1];
+  assert.ok(encodedConfig);
+  const config = JSON.parse(JSON.parse(encodedConfig));
+  assert.deepEqual(config.add_labels.allowed, ["agent:blocked"]);
+  assert.equal(config.add_labels.max, 1);
+  assert.equal(config.remove_labels, undefined);
+  assert.equal(config.update_pull_request, undefined);
 });
 
 test("compiled approval claim is refused before any write when area memory needs repair", async () => {

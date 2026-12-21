@@ -91,7 +91,7 @@ async function reconcileSnoozes({ api, publisherID, today = new Date().toISOStri
     }
     if (!labels.has(waitingLabel)) await api.addIssueLabel(issue.number, waitingLabel);
     if (labels.has(snoozeLabel)) await api.removeIssueLabel(issue.number, snoozeLabel);
-    if (action.action === "unsnoozed") changed.push(issue.number);
+    if (!labels.has(waitingLabel) || labels.has(snoozeLabel)) changed.push(issue.number);
   }
 
   return changed;

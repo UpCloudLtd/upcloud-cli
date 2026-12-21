@@ -576,7 +576,6 @@ safe-outputs:
         env:
           AGENT_RESULT: ${{ needs.agent.result }}
           RUN_DETECTION: ${{ steps.detection_guard.outputs.run_detection }}
-          DETECTOR_INSTALL: ${{ steps.threat_detect_install.outcome }}
           DETECTOR_RUN: ${{ steps.detection_agentic_execution.outcome }}
           MEMORY_CHECK: ${{ steps.check_pending_memory.outcome }}
         run: |
@@ -587,7 +586,7 @@ safe-outputs:
           fi
           case "$RUN_DETECTION" in
             true)
-              if [[ "$DETECTOR_INSTALL" != success || "$DETECTOR_RUN" != success ]] ||
+              if [[ "$DETECTOR_RUN" != success ]] ||
                 ! jq -se 'length == 1 and (.[0] | type == "object" and
                   .prompt_injection == false and .secret_leak == false and .malicious_patch == false and
                   (.reasons | type == "array" and all(.[]; type == "string")))' \
@@ -758,21 +757,11 @@ safe-outputs:
     github-app: *publisher
     target: "*"
     max: 5
-  update-pull-request:
-    github-app: *publisher
-    target: "*"
-    required-title-prefix: "[maintainer-agent] "
-    max: 1
   add-labels:
     github-app: *publisher
     target: "*"
-    allowed: [agent:blocked, agent:snoozed, agent:awaiting-maintainer]
-    max: 4
-  remove-labels:
-    github-app: *publisher
-    target: "*"
-    allowed: [agent:snoozed, agent:awaiting-maintainer]
-    max: 4
+    allowed: [agent:blocked]
+    max: 1
   create-pull-request:
     github-app: *publisher
     fallback-as-issue: false
@@ -834,7 +823,13 @@ steps:
         }
         // gh-aw parses this output as a comma/newline-separated list, not JSON.
         core.setOutput("trusted-users", data.login);
+  - name: Set up Go
+    uses: actions/setup-go@4a3601121dd01d1626a1e23e37211e3254c1c06c # v6.4.0
+    with:
+      go-version-file: go.mod
+      cache: false
   - name: Install golangci-lint
+    if: github.event_name == 'issue_comment' && github.event.issue.pull_request == null && github.event.comment.body == '/maintainer-agent approve'
     # The agent sandbox only adds bin directories under the runner tool cache to PATH, not ~/go/bin.
     run: |
       set -euo pipefail
@@ -1250,7 +1245,7 @@ Then:
 1. Make one operation or finding change, matching the existing code style. Use a fresh branch `agent/<issue-number>-<slug>-approval-${{ github.event.comment.id }}`. Never reuse or overwrite a branch from another attempt.
    - Implement the agreed command/parameter syntax and examples using existing command, flag and named-argument helpers. Keep command help, built-in examples and relevant documentation consistent with that interface; follow the existing documentation-generation approach instead of hand-editing generated files. Cover the agreed examples and their argument/flag parsing and request behavior with mocked tests, without live API calls. Keep already-correct examples unchanged for migrations; do not invent CLI changes for a dependency-only upgrade.
    - Only for the shared SDK upgrade, run `go get github.com/UpCloudLtd/upcloud-go-api/v9@<sdk_v9.tag.version>` and `go mod tidy`. Do not change dependencies to a branch or commit. Keep the upgrade separate from feature and migration work.
-2. Use `go list -m` to confirm that the effective SDK version is the intended tagged version and has no replacement. Run `make test` and `golangci-lint run --timeout=2m`. Both tools are installed; if either command is unavailable, report it with `report_missing_tool` instead of skipping it. If these checks fail because of your change, fix it. After two failed attempts, add `agent:blocked` to the finding, comment the error, and stop.
+2. Use `go list -m` to confirm that the effective SDK version is the intended tagged version and has no replacement. Run `go test $(go list ./... | grep -v '/internal/config')` and `golangci-lint run --timeout=2m`. The `internal/config` tests require a D-Bus keyring; the separate agent PR checks run the full `make test` suite with that environment. If either local tool is unavailable, report it with `report_missing_tool` instead of skipping it. If these checks fail because of your change, fix it. After two failed attempts, add `agent:blocked` to the finding, comment the error, and stop.
 3. Request one draft PR on the fresh branch, with the base unset. The body must have these `##` sections, each exactly once and in this order. The publisher still opens a PR whose body breaks this format, but adds a visible format warning at the top, so follow it exactly:
    - `## Completeness`: the first line is exactly `Complete.` when every item of the approved design is implemented and tested. Otherwise it is exactly `Incomplete.`, followed by one `- ` bullet per approved item that is missing or untested. Do not use `- ` bullets after `Complete.`.
    - `## Specification`: the approved design the code follows, so a reviewer can check the code against it without reading the thread. It must contain these non-empty `###` subsections:

@@ -102,6 +102,29 @@ test("reactivation adds the waiting label before removing the snooze label", asy
   assert.deepEqual(operations, [["add", waitingLabel], ["remove", snoozeLabel]]);
 });
 
+test("reconciliation reports unsnooze changes only when it repairs labels", async () => {
+  const active = finding([waitingLabel]);
+  const operations = [];
+  const api = {
+    openFindings: async () => [active],
+    issueComments: async () => [stateComment(1, unsnoozedConfirmation)],
+    addIssueLabel: async (_, label) => { operations.push(["add", label]); active.labels.push(label); },
+    removeIssueLabel: async (_, label) => {
+      operations.push(["remove", label]);
+      active.labels = active.labels.filter(existing => existing !== label);
+    },
+  };
+  assert.deepEqual(await reconcileSnoozes({ api, publisherID, today: "2026-12-21" }), []);
+  assert.deepEqual(operations, []);
+
+  active.labels = ["maintainer-agent", "agent:finding", snoozeLabel];
+  api.issueComments = async () => [stateComment(2, "<!-- maintainer-agent-reactivated:2026-12-20 -->")];
+  assert.deepEqual(await reconcileSnoozes({ api, publisherID, today: "2026-12-21" }), [42]);
+  assert.deepEqual(operations, [["add", waitingLabel], ["remove", snoozeLabel]]);
+  assert.ok(active.labels.includes(waitingLabel));
+  assert.ok(!active.labels.includes(snoozeLabel));
+});
+
 test("unsnoozed findings that were later approved or blocked are left alone", async () => {
   for (const state of ["agent:approved", "agent:blocked"]) {
     const operations = [];
