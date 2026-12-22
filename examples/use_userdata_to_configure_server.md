@@ -27,7 +27,7 @@ ssh-keygen -t ed25519 -q -f "./id_ed25519" -N ""
 upctl server create \
     --hostname ${prefix}server \
     --zone ${zone} \
-    --plan "DEV-1xCPU-1GB-10GB" \
+    --plan "STARTER-1xCPU-1GB" \
     --ssh-keys ./id_ed25519.pub \
     --network type=public \
     --user-data "$(cat user-data.sh)" \
