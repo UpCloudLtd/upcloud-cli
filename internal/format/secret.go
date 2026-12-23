@@ -19,7 +19,7 @@ func Secret(value string, show bool) string {
 
 // SecretURI returns raw with the password of its user info replaced by
 // "xxxxx", unless show is true. The whole value is hidden when it does not
-// parse as a URL, or when a known secret is still in the redacted value (for
+// parse or decode, or when a known secret is still in the redacted value (for
 // example a password in the query string or in an opaque URI).
 func SecretURI(raw string, show bool, knownSecrets ...string) string {
 	if show || raw == "" {
@@ -30,13 +30,23 @@ func SecretURI(raw string, show bool, knownSecrets ...string) string {
 		return HiddenPlaceholder
 	}
 	redacted := u.Redacted()
+	// A '+' can be a literal character or a space in a query. Check both
+	// interpretations without changing the URI we display.
+	decoded, err := url.PathUnescape(redacted)
+	if err != nil {
+		return HiddenPlaceholder
+	}
+	queryDecoded, err := url.QueryUnescape(redacted)
+	if err != nil {
+		return HiddenPlaceholder
+	}
 	for _, secret := range knownSecrets {
 		if secret == "" {
 			continue
 		}
 		if strings.Contains(redacted, secret) ||
-			strings.Contains(redacted, url.QueryEscape(secret)) ||
-			strings.Contains(redacted, url.PathEscape(secret)) {
+			strings.Contains(decoded, secret) ||
+			strings.Contains(queryDecoded, secret) {
 			return HiddenPlaceholder
 		}
 	}
