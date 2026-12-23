@@ -2,11 +2,14 @@ package commands_test
 
 import (
 	"fmt"
+	"os"
+	"path/filepath"
 	"testing"
 
 	"github.com/UpCloudLtd/upcloud-cli/v3/internal/commands"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestParseSSHKeys(t *testing.T) {
@@ -32,4 +35,24 @@ func TestParseSSHKeys(t *testing.T) {
 			assert.Equalf(t, tt.want, got, "ParseSSHKeys(%v)", tt.args.sshKeys)
 		})
 	}
+}
+
+func TestParseSSHKeys_FileWithBlankLinesAndComments(t *testing.T) {
+	const (
+		first  = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMWq/xsiYPgA/HLsaWHcjAGnwU+pJy9BUmvIlMBpkdn2 first"
+		second = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMWq/xsiYPgA/HLsaWHcjAGnwU+pJy9BUmvIlMBpkdn2 second"
+	)
+	dir := t.TempDir()
+	keys := filepath.Join(dir, "authorized_keys")
+	require.NoError(t, os.WriteFile(keys, []byte("# laptop\n"+first+"\n\n  # desktop\n"+second+"\n\n"), 0o600))
+
+	got, err := commands.ParseSSHKeys([]string{keys})
+	require.NoError(t, err)
+	assert.Equal(t, []string{first, second}, got)
+
+	commentsOnly := filepath.Join(dir, "comments")
+	require.NoError(t, os.WriteFile(commentsOnly, []byte("# no keys here\n"), 0o600))
+
+	_, err = commands.ParseSSHKeys([]string{commentsOnly})
+	assert.EqualError(t, err, "no ssh keys found in file "+commentsOnly)
 }
