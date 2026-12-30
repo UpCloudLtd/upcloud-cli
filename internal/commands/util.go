@@ -131,15 +131,26 @@ func ParseSSHKeys(sshKeys []string) ([]string, error) {
 			return nil, err
 		}
 
+		keys, skipped := 0, 0
 		rdr := bufio.NewScanner(f)
 		for rdr.Scan() {
+			// Blank lines and comments are valid in authorized_keys files.
+			if line := strings.TrimSpace(rdr.Text()); line == "" || strings.HasPrefix(line, "#") {
+				skipped++
+				continue
+			}
 			if _, _, _, _, err := ssh.ParseAuthorizedKey(rdr.Bytes()); err != nil {
 				_ = f.Close()
 				return nil, fmt.Errorf("invalid ssh key %q in file %s: %v", rdr.Text(), keyOrFile, err)
 			}
 			allSSHKeys = append(allSSHKeys, rdr.Text())
+			keys++
 		}
 		_ = f.Close()
+
+		if keys == 0 && skipped > 0 {
+			return nil, fmt.Errorf("no ssh keys found in file %s", keyOrFile)
+		}
 	}
 
 	return allSSHKeys, nil
